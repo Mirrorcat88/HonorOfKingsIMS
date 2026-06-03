@@ -389,6 +389,14 @@ Simple list fields can use a separator such as `|` inside one CSV cell:
 p001,Fly,fly,player123,15,t001,h001|h002|h003,30,21
 ```
 
+Stage 10 implementation note:
+
+* CSV files use a header row followed by one record per line.
+* Relationship fields store IDs separated by `|`, such as `h001|h002|h003`.
+* The implemented files are `players.csv`, `admins.csv`, `heroes.csv`, `equipment.csv`, `teams.csv`, and `matches.csv`.
+* Plain text fields are kept simple; commas are replaced with spaces during save so the project can use straightforward `split(",")` loading without external libraries.
+* Missing files are reported during load, and existing in-memory data is kept for the missing category.
+
 If a file is missing during load:
 
 * Show a clear message.

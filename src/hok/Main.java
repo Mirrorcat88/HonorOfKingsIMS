@@ -5,6 +5,7 @@ import hok.service.AdminService;
 import hok.service.AuthenticationService;
 import hok.service.RankingService;
 import hok.service.SearchService;
+import hok.storage.FileStorageService;
 import hok.util.AdminMenuHandler;
 import hok.util.InputHelper;
 
@@ -15,6 +16,7 @@ public class Main {
     private AuthenticationService authService;
     private RankingService rankingService;
     private SearchService searchService;
+    private FileStorageService storageService;
     private InputHelper inputHelper;
     private boolean running;
 
@@ -25,6 +27,7 @@ public class Main {
         authService = new AuthenticationService(dataManager);
         rankingService = new RankingService(dataManager);
         searchService = new SearchService(dataManager);
+        storageService = new FileStorageService("data");
         inputHelper = new InputHelper();
         adminMenuHandler = new AdminMenuHandler(inputHelper, adminService);
         running = true;
@@ -93,10 +96,14 @@ public class Main {
                 handleAdminDataManagement();
                 break;
             case 10:
-                showPlaceholder("Save Data");
+                storageService.saveAll(dataManager);
+                System.out.println(storageService.getLastMessage());
                 break;
             case 11:
-                showPlaceholder("Load Data");
+                storageService.loadAll(dataManager);
+                authService.logout();
+                System.out.println(storageService.getLastMessage());
+                System.out.println("Current user logged out after loading data.");
                 break;
             case 0:
                 running = false;

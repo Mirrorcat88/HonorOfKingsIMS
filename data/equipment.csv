@@ -1,0 +1,21 @@
+equipmentId,name,equipmentType,price,usageCount,averageRating,description
+e001,Boots of Speed,MOVEMENT,710,90,4.2,Basic movement item
+e002,Shadow Blade,ATTACK,2070,72,4.5,Critical attack item
+e003,Endless Battle,ATTACK,2140,84,4.6,High physical damage item
+e004,Bloodweeper,ATTACK,1740,61,4.1,Physical lifesteal item
+e005,Storm Sword,ATTACK,910,50,3.8,Early attack item
+e006,Savant Wrath,MAGIC,2300,76,4.7,High magic power item
+e007,Void Staff,MAGIC,2110,67,4.3,Magic penetration item
+e008,Holy Grail,MAGIC,1800,42,3.9,Mana recovery item
+e009,Frost Staff,MAGIC,2100,48,4.0,Magic slow item
+e010,Guardian Armor,DEFENSE,1960,58,4.2,Physical defense item
+e011,Magic Cloak,DEFENSE,1980,54,4.1,Magic defense item
+e012,Revival Armor,DEFENSE,2080,65,4.6,Survival item
+e013,Red Jungle Blade,JUNGLE,750,39,3.9,Physical jungle item
+e014,Blue Jungle Blade,JUNGLE,750,36,3.8,Magic jungle item
+e015,Support Gem,SUPPORT,300,45,4.0,Basic support item
+e016,Guardian Shield,SUPPORT,1900,34,4.2,Team protection item
+e017,Swift Boots,MOVEMENT,710,64,4.0,Attack speed boots
+e018,Resist Boots,MOVEMENT,710,81,4.4,Control resistance boots
+e019,Piercing Spear,ATTACK,2020,55,4.1,Armor penetration item
+e020,Aegis Shield,DEFENSE,2100,46,4.3,Cooldown defense item

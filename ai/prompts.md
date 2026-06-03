@@ -784,3 +784,70 @@ Rejected:
 Reason:
 
 * Stage 9 should provide explainable admin data management while keeping relationship handling honest and simple.
+
+## Prompt 11
+
+Time: 2026-06-03 16:03:07 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 10: FileStorageService
+
+Goal:
+Implement CSV save/load.
+
+Create/update:
+
+* src/hok/storage/FileStorageService.java
+* src/hok/Main.java
+* src/hok/service/GameDataManager.java if needed
+* docs/design.md
+
+Requirements:
+
+1. Save players, heroes, equipment, teams, and match records to files in data/.
+2. Load players, heroes, equipment, teams, and match records from files in data/.
+3. Use CSV or simple text format.
+4. Handle IOException and missing file errors gracefully.
+5. Do not crash if a file is missing.
+6. Avoid external libraries.
+7. Document file format in docs/design.md.
+
+### AI Response Summary
+
+* Implemented `FileStorageService` for CSV save and load using Java file I/O.
+* Saved and loaded players, admins, heroes, equipment, teams, and match records in the `data/` folder.
+* Wired menu options 10 and 11 to save and load data.
+* Added missing-file handling that reports missing files and keeps existing in-memory data for those categories.
+* Updated `docs/design.md` with CSV file format notes, ID-list format, and comma sanitizing behavior.
+* Ran compile successfully with 22 Java source files.
+* Ran smoke test for save data, load data, and exit successfully.
+* Generated `data/admins.csv`, `data/equipment.csv`, `data/heroes.csv`, `data/matches.csv`, `data/players.csv`, and `data/teams.csv`.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* CSV persistence uses separate files for each main data category.
+* Relationship fields use IDs rather than full object text.
+* Missing file handling is graceful and does not crash the program.
+
+Modified:
+
+* Added `admins.csv` even though the stage wording focused mainly on public game data, because login accounts should persist too.
+* Plain text commas are sanitized to spaces during save to keep CSV parsing simple and first-year friendly.
+* Loading data logs out the current user to avoid stale account references after replacing collections.
+
+Rejected:
+
+* Did not use external CSV libraries.
+* Did not implement advanced quoted CSV parsing because the coursework can use a simple documented format.
+
+Reason:
+
+* Stage 10 should provide reliable file I/O evidence while keeping the format explainable.

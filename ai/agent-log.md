@@ -303,3 +303,38 @@ Human decision:
 Related commits:
 
 * 0690aa2
+
+## Implementation Agent
+
+Stage:
+Stage 10 - FileStorageService
+
+Main contribution:
+
+* Implemented CSV save/load for players, admins, heroes, equipment, teams, and match records.
+* Wired save and load menu options into the console app.
+* Documented the CSV format and ID-list relationship storage.
+* Generated data CSV files through a real smoke test.
+* Compiled and smoke-tested save, load, and exit.
+
+Files involved:
+
+* src/hok/storage/FileStorageService.java
+* src/hok/Main.java
+* docs/design.md
+* data/admins.csv
+* data/equipment.csv
+* data/heroes.csv
+* data/matches.csv
+* data/players.csv
+* data/teams.csv
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

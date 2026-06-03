@@ -1,0 +1,16 @@
+id,name,username,password,level,teamId,ownedHeroIds,matchCount,winCount
+p001,Fly,p001,player123,18,t001,h007|h008|h009,42,30
+p002,Hurt,p002,player123,16,t001,h001|h002|h003,36,23
+p003,Ming,p003,player123,15,t001,h013|h014|h015,34,21
+p004,JinYu,p004,player123,17,t001,h010|h011|h012,38,25
+p005,XiaoPang,p005,player123,19,t001,h006|h010|h012,45,34
+p006,YiNuo,p006,player123,18,t002,h001|h002|h003,44,31
+p007,Cat,p007,player123,17,t002,h004|h005|h006,39,27
+p008,Aze,p008,player123,16,t002,h007|h008|h014,35,20
+p009,WeiYang,p009,player123,17,t002,h010|h011|h012,37,24
+p010,ChangSheng,p010,player123,15,t002,h004|h006|h015,32,19
+p011,HuaHai,p011,player123,19,t003,h010|h011|h012,46,35
+p012,QingRong,p012,player123,18,t003,h004|h005|h006,43,30
+p013,TanRan,p013,player123,16,t003,h007|h009|h014,33,20
+p014,ZiYang,p014,player123,17,t003,h013|h014|h015,40,28
+p015,YiZheng,p015,player123,16,t003,h001|h002|h003,34,22
