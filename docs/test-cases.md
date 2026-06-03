@@ -34,11 +34,11 @@ Expected Output:
 * The next main menu shows `Current User: System Admin (Admin)`.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system logged in successfully and displayed the current user as admin.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-002
 
@@ -62,11 +62,11 @@ Expected Output:
 * The next main menu shows `Current User: Fly (Player)`.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system logged in successfully and displayed the current user as the player account.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-003
 
@@ -93,11 +93,11 @@ Expected Output:
 * The next main menu shows `Current User: Not logged in`.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system logged out successfully and the current user changed back to Not logged in.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-004
 
@@ -121,11 +121,11 @@ Expected Output:
 * Program does not crash.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system rejected the wrong password and returned to the main menu without crashing.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-005
 
@@ -149,11 +149,11 @@ Expected Output:
 * Report includes team, level, matches, wins, win rate, owned heroes, and compatible equipment.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed the matching player's ID, name, team, level, win rate, owned heroes, and related information.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-006
 
@@ -177,11 +177,11 @@ Expected Output:
 * Report includes owned heroes and compatible equipment information.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed the matching player's profile when searched by name.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-007
 
@@ -203,11 +203,11 @@ Expected Output:
 * Program returns to the main menu without crashing.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system showed a clear not-found message and returned to the menu without crashing.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-008
 
@@ -231,11 +231,11 @@ Expected Output:
 * Report includes region, average level, total matches, wins, win rate, top player, and members.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed the team name, members, average level, win rate, and top player information.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-009
 
@@ -259,11 +259,11 @@ Expected Output:
 * Report includes type, difficulty, attack, defense, health, compatible equipment, and players who own this hero.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed the hero type, base stats, compatible equipment, and related player information.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-010
 
@@ -285,11 +285,11 @@ Expected Output:
 * Report includes the formula `usageCount * 0.4 + averageRating * 0.4 + compatibleHeroCount * 0.2`.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed equipment statistics with ranking information and score-related values.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-011
 
@@ -315,11 +315,11 @@ Expected Output:
 * Report includes match rows with date, teams, result, winner, focus result, heroes, MVP, and final record.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed match history information and returned to the menu normally.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-012
 
@@ -341,11 +341,11 @@ Expected Output:
 * Report includes the custom score formula and tie handling note.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed the player leaderboard and sorted player information correctly.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-013
 
@@ -371,11 +371,11 @@ Expected Output:
 * Report includes recommended equipment rows and the recommendation formula.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed recommended equipment for the selected hero with recommendation scores and reasons. The program returned to the menu normally.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-014
 
@@ -401,11 +401,12 @@ Expected Output:
 * Report includes owned heroes, recommended equipment rows, and the recommendation formula.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed recommended equipment for the selected player based on the player's owned heroes. The output included recommendation-related information and returned to the menu normally.
+]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-015
 
@@ -445,11 +446,11 @@ Expected Output:
 * List operation includes `p900` and `Temp Add Player`.
 * Program returns to the main menu and exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [After logging in as admin, the system allowed adding a new player and showed a success message.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-016
 
@@ -499,11 +500,11 @@ Expected Output:
 * List operation includes `p901` and `Temp Edited Player`.
 * Program returns to the main menu and exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [After logging in as admin, the system allowed editing player information and showed the updated information correctly.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-017
 
@@ -545,11 +546,11 @@ Expected Output:
 * List operation no longer includes `p902`.
 * Program returns to the main menu and exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [After logging in as admin, the system allowed deleting the selected player and the deleted player could no longer be found.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-018
 
@@ -571,11 +572,11 @@ Expected Output:
 * CSV files for admins, equipment, heroes, matches, players, and teams are created or updated.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed a save success message and data files were saved in the data folder.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-019
 
@@ -597,11 +598,11 @@ Expected Output:
 * Program displays `Current user logged out after loading data.`
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system loaded data successfully and the main functions still worked after loading.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-020
 
@@ -624,11 +625,11 @@ Expected Output:
 * Program continues running after invalid input.
 * Program exits with `Goodbye.` after valid option `0`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system handled invalid menu input and returned to the menu without crashing.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-021
 
@@ -648,8 +649,8 @@ Expected Output:
 * Program exits the main loop.
 * Program displays `Goodbye.`
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system exited normally and returned to the PowerShell terminal.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
