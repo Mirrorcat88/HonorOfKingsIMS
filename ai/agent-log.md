@@ -67,3 +67,30 @@ Human decision:
 Related commits:
 
 * 020b5ab
+
+## Architect Agent
+
+Stage:
+Stage 2 - design.md and uml.md
+
+Main contribution:
+
+* Created a full design document explaining model classes, service classes, storage design, utility classes, enums, and interfaces.
+* Created a text-based UML draft with required inheritance, aggregation, association, file persistence, and service dependency relationships.
+* Documented ranking formulas, recommendation scoring, CSV ID relationships, and leaderboard tie handling.
+* Ran the required compile check and recorded that Java implementation has not started yet.
+
+Files involved:
+
+* docs/design.md
+* docs/uml.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

@@ -143,3 +143,84 @@ Rejected:
 Reason:
 
 * The plan should maximize coursework marks while staying understandable and honest about AI-assisted development.
+
+## Prompt 03
+
+Time: 2026-06-03 15:05:49 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Architect Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 2: design.md and uml.md
+
+Goal:
+Create docs/design.md and docs/uml.md.
+
+Design must include:
+
+* class responsibilities
+* inheritance
+* association
+* aggregation/composition
+* interfaces
+* service classes
+* storage class
+* enum usage
+* recommendation feature
+* file persistence design
+* ranking formula
+* tie handling
+
+Text-based UML must include:
+
+* Person <|-- Player
+* Person <|-- Admin
+* Team o-- Player
+* Player --> Hero
+* Hero --> Equipment
+* MatchRecord --> Team
+* MatchRecord --> Hero
+* GameDataManager --> all data collections
+* Main --> service classes
+* FileStorageService --> data files
+* RecommendationService --> Hero / Equipment / Player
+
+Stop at Checkpoint 2 after this stage.
+
+### AI Response Summary
+
+* Replaced placeholder `docs/design.md` with a full architecture design document.
+* Replaced placeholder `docs/uml.md` with a text-based UML draft.
+* Documented model responsibilities, inheritance, aggregation, associations, interface usage, enum usage, service classes, storage design, and utility classes.
+* Included CSV persistence design using IDs for relationships between files.
+* Documented equipment ranking formula, player leaderboard formula, tie handling, and RecommendationService scoring.
+* Verified the required UML relationship lines are present.
+* Ran the required compile step; because Java implementation has not started yet, `javac` reported no source files.
+* Checked that `Main.java` does not exist yet, so no smoke test was run.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* The design keeps `Main.java` focused on menu flow and places feature logic in services.
+* The design uses `Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, and `MatchRecord` as required model classes.
+* The design includes CSV persistence and RecommendationService as high-score features.
+* The design uses ID-based relationships to make save/load easier to explain.
+
+Modified:
+
+* Added literal summary UML lines such as `GameDataManager --> all data collections` and `Main --> service classes` to match the rubric wording.
+* Used a text-based UML format so the design can be reviewed directly in GitHub.
+
+Rejected:
+
+* Did not add GUI design.
+* Did not add unnecessary complex game simulation before core requirements are stable.
+
+Reason:
+
+* A clear architecture draft should be reviewed before Java implementation begins, reducing the chance of a giant `Main.java` or confusing data relationships.
