@@ -163,3 +163,30 @@ Human decision:
 Related commits:
 
 * e4df1a8
+
+## Implementation Agent
+
+Stage:
+Stage 5 - Main menu skeleton and InputHelper
+
+Main contribution:
+
+* Implemented safe console input helper methods for strings, integer ranges, and menu choices.
+* Implemented a runnable main menu skeleton with placeholders for later features.
+* Initialized default data at startup through `GameDataManager`.
+* Compiled successfully and ran an immediate-exit smoke test successfully.
+
+Files involved:
+
+* src/hok/Main.java
+* src/hok/util/InputHelper.java
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

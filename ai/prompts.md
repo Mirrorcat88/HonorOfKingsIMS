@@ -397,3 +397,78 @@ Rejected:
 Reason:
 
 * Stage 4 should provide stable sample data and central collection management before menu and service features are added.
+
+## Prompt 06
+
+Time: 2026-06-03 15:40:57 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 5: Main menu skeleton and InputHelper
+
+Goal:
+Create a runnable console menu skeleton.
+
+Create/update:
+
+* src/hok/Main.java
+* src/hok/util/InputHelper.java
+
+Menu options:
+
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Recommendation
+9. Admin Data Management
+10. Save Data
+11. Load Data
+12. Exit
+
+Rules:
+
+1. InputHelper should safely read integers and strings.
+2. Invalid input should not crash the program.
+3. Main.java should not contain business logic.
+4. Placeholder messages are acceptable at this stage.
+
+### AI Response Summary
+
+* Implemented `InputHelper` for safe string and integer input.
+* Implemented a runnable `Main` console menu skeleton.
+* Initialized `GameDataManager` and default data when the program starts.
+* Added placeholder messages for menu features that will be implemented in later service stages.
+* Used `0. Exit` based on the human-reviewed design update while keeping the required feature order.
+* Ran compile successfully.
+* First smoke attempt ran before the fresh compile output was available because it was launched in parallel; reran sequentially and the smoke test passed.
+* Smoke test result: app displayed the main menu, accepted `0`, and exited with `Goodbye.`
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* `Main.java` controls menu flow only and does not contain feature business logic.
+* `InputHelper` handles invalid integer input without crashing.
+* Placeholder feature messages are acceptable at this stage.
+
+Modified:
+
+* Used `0. Exit` to match the human-reviewed design document instead of `12. Exit`.
+* Used a piped `0` input for smoke testing so the console program exits automatically.
+
+Rejected:
+
+* Did not implement search, ranking, authentication, admin CRUD, persistence, or recommendations in this stage.
+
+Reason:
+
+* Stage 5 should prove the console application can run safely before feature services are connected.
