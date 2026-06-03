@@ -543,3 +543,103 @@ Rejected:
 Reason:
 
 * Stage 6 should complete the core read-only search features while preserving service separation.
+
+## Prompt 08
+
+Time: 2026-06-03 15:48:06 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 7: RankingService
+
+Goal:
+Implement equipment statistics, match history, and leaderboard.
+
+Create/update:
+
+* src/hok/service/RankingService.java
+* src/hok/service/SearchService.java if needed
+* src/hok/Main.java if needed
+* docs/design.md
+
+Features:
+
+1. Equipment Statistics:
+   Rank equipment by custom score.
+
+Suggested formula:
+equipmentScore = usageCount * 0.4 + averageRating * 0.4 + compatibleHeroCount * 0.2
+
+Display:
+
+* equipment name
+* usage count
+* average rating
+* compatible hero count
+* score
+
+2. Match History:
+   Retrieve recent matches for a player or team.
+
+Display:
+
+* date
+* teams
+* result
+* heroes picked if available
+* win/loss record where feasible
+
+3. Leaderboard:
+   Display top players by:
+
+* win rate
+* level
+* number of matches
+* custom score
+
+Tie handling:
+If two players have the same main score, sort by level, then by name.
+
+Update docs/design.md to explain:
+
+* equipment ranking formula
+* leaderboard tie handling
+
+### AI Response Summary
+
+* Implemented `RankingService` for equipment statistics, match history, and leaderboard reporting.
+* Wired menu options 5, 6, and 7 in `Main.java`.
+* Equipment statistics display equipment name, usage count, average rating, compatible hero count, and formula score.
+* Match history supports player or team lookup and displays date, teams, result, winner, focus win/loss/draw, heroes, and MVP.
+* Leaderboard displays sections for win rate, level, match count, and custom score.
+* Updated `docs/design.md` with Stage 7 implementation notes about match history and leaderboard behavior.
+* Ran compile successfully with 18 Java source files.
+* Ran smoke tests for equipment statistics, match history, leaderboard, and exit successfully.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Ranking and match-history logic is kept in `RankingService`.
+* Equipment and player formulas match the design document.
+* Leaderboard tie handling uses main score, then level, then name.
+
+Modified:
+
+* Leaderboard displays all ranking sections at once to simplify manual testing.
+* Player match history is based on the player's current team because match records store team IDs rather than full player-to-hero participation details.
+* Fixed leaderboard percentage formatting after smoke testing showed awkward spacing.
+
+Rejected:
+
+* Did not add full combat simulation or detailed per-player match participation.
+* Did not implement authentication, admin CRUD, persistence, or recommendations in this stage.
+
+Reason:
+
+* Stage 7 should complete statistics and ranking features with clear formulas and predictable display output.

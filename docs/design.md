@@ -317,6 +317,13 @@ Tie handling:
 
 This keeps ranking behavior predictable and easy to explain.
 
+Stage 7 implementation note:
+
+* Equipment statistics use the documented equipment score formula and display usage count, average rating, compatible hero count, and final score.
+* Match history can be searched by player or team. Player match history is based on the player's current team because `MatchRecord` stores team IDs rather than full player participation details.
+* Leaderboard output shows separate sections for win rate, level, match count, and custom score.
+* The custom score remains `playerScore = winRate * 0.5 + level * 0.3 + matchCount * 0.2`.
+
 ### RecommendationService
 
 `RecommendationService` is the high-score extension feature.
@@ -518,4 +525,3 @@ The first implementation can keep relationship cleanup simple, as long as limita
 | Exception handling | Input validation and CSV I/O handling |
 | File I/O | `FileStorageService` |
 | Enums | `Role`, `HeroType`, `EquipmentType`, `MatchResult` |
-

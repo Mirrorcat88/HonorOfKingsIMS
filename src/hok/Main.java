@@ -1,11 +1,13 @@
 package hok;
 
 import hok.service.GameDataManager;
+import hok.service.RankingService;
 import hok.service.SearchService;
 import hok.util.InputHelper;
 
 public class Main {
     private GameDataManager dataManager;
+    private RankingService rankingService;
     private SearchService searchService;
     private InputHelper inputHelper;
     private boolean running;
@@ -13,6 +15,7 @@ public class Main {
     public Main() {
         dataManager = new GameDataManager();
         dataManager.initializeData();
+        rankingService = new RankingService(dataManager);
         searchService = new SearchService(dataManager);
         inputHelper = new InputHelper();
         running = true;
@@ -65,13 +68,13 @@ public class Main {
                 handleHeroDetails();
                 break;
             case 5:
-                showPlaceholder("Equipment Statistics");
+                System.out.println(rankingService.getEquipmentStatisticsReport());
                 break;
             case 6:
-                showPlaceholder("Match History");
+                handleMatchHistory();
                 break;
             case 7:
-                showPlaceholder("Leaderboard");
+                System.out.println(rankingService.getLeaderboardReport());
                 break;
             case 8:
                 showPlaceholder("Recommendation");
@@ -110,5 +113,18 @@ public class Main {
     private void handleHeroDetails() {
         String heroName = inputHelper.readString("Enter hero name or ID: ");
         System.out.println(searchService.getHeroDetailsReport(heroName));
+    }
+
+    private void handleMatchHistory() {
+        System.out.println("1. Search by player");
+        System.out.println("2. Search by team");
+        int choice = inputHelper.readInt("Choose match history type: ", 1, 2);
+        if (choice == 1) {
+            String keyword = inputHelper.readString("Enter player ID or name: ");
+            System.out.println(rankingService.getMatchHistoryForPlayer(keyword));
+        } else {
+            String keyword = inputHelper.readString("Enter team ID or name: ");
+            System.out.println(rankingService.getMatchHistoryForTeam(keyword));
+        }
     }
 }

@@ -217,3 +217,32 @@ Human decision:
 Related commits:
 
 * 358e377
+
+## Implementation Agent
+
+Stage:
+Stage 7 - RankingService
+
+Main contribution:
+
+* Implemented equipment statistics with a documented score formula.
+* Implemented match history search by player or team.
+* Implemented leaderboard sections for win rate, level, match count, and custom score.
+* Updated the design document with implementation notes.
+* Compiled successfully and smoke-tested ranking-related menu options.
+
+Files involved:
+
+* src/hok/service/RankingService.java
+* src/hok/Main.java
+* docs/design.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING
