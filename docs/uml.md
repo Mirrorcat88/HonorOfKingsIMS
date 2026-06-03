@@ -165,10 +165,15 @@ class GameDataManager
 + getAllMatchRecords(): List<MatchRecord>
 + findPlayerById(id: String): Player
 + findPlayerByName(name: String): Player
++ findPlayerByUsername(username: String): Player
++ findAdminByUsername(username: String): Admin
 + findTeamById(id: String): Team
 + findTeamByName(name: String): Team
++ findHeroById(id: String): Hero
 + findHeroByName(name: String): Hero
++ findEquipmentById(id: String): Equipment
 + findEquipmentByName(name: String): Equipment
++ findMatchRecordById(id: String): MatchRecord
 + addPlayer(player: Player): boolean
 + updatePlayer(player: Player): boolean
 + deletePlayer(playerId: String): boolean
@@ -225,6 +230,12 @@ class FileStorageService
 - saveEquipment(equipment: List<Equipment>): void
 - saveTeams(teams: List<Team>): void
 - saveMatches(matches: List<MatchRecord>): void
+- loadPlayers(): List<Player>
+- loadAdmins(): List<Admin>
+- loadHeroes(): List<Hero>
+- loadEquipment(): List<Equipment>
+- loadTeams(): List<Team>
+- loadMatches(): List<MatchRecord>
 ```
 
 ```text

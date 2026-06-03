@@ -89,8 +89,12 @@ Files involved:
 
 Human decision:
 
-* Pending human confirmation.
+* Human reviewed and edited `docs/design.md` and `docs/uml.md` after Checkpoint 2.
+* Human accepted the service-based architecture and text UML approach.
+* Human modified the design to clarify `Admin`, lookup methods, stricter data requirements, exit menu numbering, composition evidence, and load helper methods.
+* Human did not request GUI work or complex simulation.
 
 Related commits:
 
 * 08fd501
+* PENDING

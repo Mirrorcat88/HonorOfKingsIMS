@@ -184,6 +184,8 @@ Planned implementing classes:
 * `Team`
 * `MatchRecord`
 
+Note: `Admin` does not implement `Reportable` because admin accounts are primarily used for permission control, not for public information display.
+
 Why this is meaningful:
 
 * Different model classes can provide their own report text.
@@ -238,10 +240,15 @@ Main methods:
 * `getAllMatchRecords()`
 * `findPlayerById(String id)`
 * `findPlayerByName(String name)`
+* `findPlayerByUsername(String username)`
+* `findAdminByUsername(String username)`
 * `findTeamById(String id)`
 * `findTeamByName(String name)`
+* `findHeroById(String id)`
 * `findHeroByName(String name)`
+* `findEquipmentById(String id)`
 * `findEquipmentByName(String name)`
+* `findMatchRecordById(String id)`
 * Add, edit, and delete methods for admin management.
 
 ### AuthenticationService
@@ -406,8 +413,8 @@ Main responsibilities:
 * Create at least 15 heroes.
 * Create at least 20 equipment items.
 * Create at least 10 match records.
-* Give each player at least 3 heroes where possible.
-* Give each hero at least 2 compatible equipment items.
+* Ensure each player owns at least 3 heroes.
+* Ensure each hero has at least 2 compatible equipment items.
 
 ## 9. Main Menu Design
 
@@ -427,7 +434,7 @@ Planned menu:
 9. Admin Data Management
 10. Save Data
 11. Load Data
-12. Exit
+0. Exit
 ```
 
 Rules for `Main`:
@@ -458,8 +465,12 @@ Association:
 
 * `Player` is associated with `Hero` through owned hero IDs.
 * `Hero` is associated with `Equipment` through compatible equipment IDs.
-* `MatchRecord` is associated with teams, heroes, and MVP player by ID.
+* `MatchRecord` is associated with teams, heroes, and MVP player by ID. Note: `MatchRecord` stores selected hero IDs rather than detailed player-to-hero mappings for simplicity.
 * Services are associated with `GameDataManager` because they use its data.
+
+Composition evidence:
+
+* `GameDataManager` can be considered a composer of its internal collections because it creates and owns the main in-memory data lists during program execution.
 
 Composition is not heavily used because the same records need to be shared across the system. For example, a `Player` should not be destroyed just because a `Team` changes. ID-based relationships make this easier to save and load.
 

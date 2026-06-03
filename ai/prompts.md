@@ -202,7 +202,8 @@ Stop at Checkpoint 2 after this stage.
 
 ### My Decision
 
-Draft for human confirmation.
+Human reviewed and edited `docs/design.md` and `docs/uml.md` on 2026-06-03 15:27:03 +08:00.
+Human Review Commit: PENDING
 
 Accepted:
 
@@ -215,6 +216,12 @@ Modified:
 
 * Added literal summary UML lines such as `GameDataManager --> all data collections` and `Main --> service classes` to match the rubric wording.
 * Used a text-based UML format so the design can be reviewed directly in GitHub.
+* Human clarified that `Admin` does not implement `Reportable` because it is used mainly for permission control.
+* Human added username and ID lookup methods that will be useful for authentication, search, storage, and admin management.
+* Human strengthened the default data requirements so each player must own at least 3 heroes and each hero must have at least 2 compatible equipment items.
+* Human changed the exit menu option from `12` to `0` for a more conventional console menu.
+* Human added a simple composition explanation for `GameDataManager` owning the in-memory collections.
+* Human added planned CSV load helper methods to the UML for `FileStorageService`.
 
 Rejected:
 
