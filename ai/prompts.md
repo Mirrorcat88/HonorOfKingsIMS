@@ -712,3 +712,75 @@ Rejected:
 Reason:
 
 * Stage 8 should establish role-based access control before admin management features are implemented.
+
+## Prompt 10
+
+Time: 2026-06-03 15:58:18 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 9: Admin Data Management
+
+Goal:
+Implement admin CRUD features.
+
+Create/update:
+
+* src/hok/Main.java
+* src/hok/service/GameDataManager.java
+* additional service class if needed
+
+Admin should be able to:
+
+1. Add, delete, and edit players.
+2. Add, delete, and edit heroes.
+3. Add, delete, and edit equipment.
+4. Add, delete, and edit teams.
+5. Add, delete, and edit match records.
+
+Rules:
+
+1. Only Admin users can access these functions.
+2. Do not allow duplicate IDs.
+3. Do not crash on missing records.
+4. When deleting data, consider related objects or warn if full cleanup is not implemented.
+5. Keep implementation simple and explainable.
+6. Avoid turning Main.java into a giant class.
+
+### AI Response Summary
+
+* Implemented `AdminService` with add, edit, delete, and list methods for players, heroes, equipment, teams, and match records.
+* Implemented `AdminMenuHandler` to keep the admin submenu out of `Main.java`.
+* Wired Admin Data Management to the admin-only menu after authentication checks.
+* Kept delete behavior simple and returned warnings when related ID references are not fully cleaned automatically.
+* Prevented duplicate IDs through `GameDataManager` add methods.
+* Used safe input for enum selections, integer ranges, and ID lists.
+* Ran compile successfully with 21 Java source files.
+* Ran smoke test for admin login, player listing, temporary player add, temporary player delete, admin submenu navigation, and exit successfully.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Admin CRUD is implemented for all required data categories.
+* `AdminService` performs data operations and `AdminMenuHandler` handles console prompts, keeping `Main.java` smaller.
+* Delete operations warn about simple relationship cleanup instead of hiding limitations.
+
+Modified:
+
+* Added a list operation for each admin category to help manual testing and verification.
+* Added `AdminMenuHandler` as a helper class even though it was not explicitly required, because it prevents `Main.java` from becoming too large.
+
+Rejected:
+
+* Did not implement full cascading relationship cleanup for deletes.
+* Did not add GUI-based admin management.
+
+Reason:
+
+* Stage 9 should provide explainable admin data management while keeping relationship handling honest and simple.

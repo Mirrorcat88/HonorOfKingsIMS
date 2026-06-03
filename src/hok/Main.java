@@ -1,13 +1,17 @@
 package hok;
 
 import hok.service.GameDataManager;
+import hok.service.AdminService;
 import hok.service.AuthenticationService;
 import hok.service.RankingService;
 import hok.service.SearchService;
+import hok.util.AdminMenuHandler;
 import hok.util.InputHelper;
 
 public class Main {
     private GameDataManager dataManager;
+    private AdminMenuHandler adminMenuHandler;
+    private AdminService adminService;
     private AuthenticationService authService;
     private RankingService rankingService;
     private SearchService searchService;
@@ -17,10 +21,12 @@ public class Main {
     public Main() {
         dataManager = new GameDataManager();
         dataManager.initializeData();
+        adminService = new AdminService(dataManager);
         authService = new AuthenticationService(dataManager);
         rankingService = new RankingService(dataManager);
         searchService = new SearchService(dataManager);
         inputHelper = new InputHelper();
+        adminMenuHandler = new AdminMenuHandler(inputHelper, adminService);
         running = true;
     }
 
@@ -130,7 +136,7 @@ public class Main {
             System.out.println("Access denied. Please login as an admin to use Admin Data Management.");
             return;
         }
-        showPlaceholder("Admin Data Management");
+        adminMenuHandler.run();
     }
 
     private void handlePlayerLookup() {

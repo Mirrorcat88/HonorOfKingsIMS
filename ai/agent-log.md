@@ -274,3 +274,32 @@ Human decision:
 Related commits:
 
 * 4a790d2
+
+## Implementation Agent
+
+Stage:
+Stage 9 - Admin Data Management
+
+Main contribution:
+
+* Implemented admin CRUD operations for players, heroes, equipment, teams, and match records.
+* Added an admin submenu handler to avoid making `Main.java` too large.
+* Added list operations for easier manual verification.
+* Preserved role-based access control from Stage 8.
+* Compiled and smoke-tested admin login, player list, player add, player delete, and navigation.
+
+Files involved:
+
+* src/hok/service/AdminService.java
+* src/hok/util/AdminMenuHandler.java
+* src/hok/Main.java
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING
