@@ -458,3 +458,55 @@ Human decision:
 Related commits:
 
 * 77e88953f1f1498b40c48dce51d8c08a19f9e528
+
+## Testing/Reviewer Agent
+
+Stage:
+Human manual testing result entry after Checkpoint 4
+
+Main contribution:
+
+* Re-read `docs/test-cases.md` after the human tester filled the manual testing fields.
+* Ran `git status` and `git diff --stat`.
+* Reviewed formatting and consistency only.
+* Did not change, fabricate, or rewrite the human-filled `Actual Output`, `Result`, or `Bug Found` fields.
+* Committed the human-filled manual test document.
+
+Files involved:
+
+* docs/test-cases.md
+
+Human decision:
+
+* Human manually filled `Actual Output`, `Result`, and `Bug Found` based on real manual testing.
+
+Related commits:
+
+* d0fd83015ba89f2ec57504c24159cb57ac4cab0c
+
+## Documentation Agent
+
+Stage:
+Stage 15 - README and AI reflection draft
+
+Main contribution:
+
+* Updated `README.md` with project overview, compile/run instructions, default accounts, implemented features, Java concept evidence, AI usage summary, testing summary, and known limitations.
+* Drafted `ai/reflection.md` with required reflection questions.
+* Marked personal reflection answers with `[TO BE EDITED BY HUMAN]` instead of inventing personal experience.
+* Recorded that human-filled manual test results belong to the human tester, not AI.
+
+Files involved:
+
+* README.md
+* ai/reflection.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human review and editing of `ai/reflection.md`.
+
+Related commits:
+
+* PENDING

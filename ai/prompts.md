@@ -1206,3 +1206,100 @@ Rejected:
 Reason:
 
 * Stage 14 should prepare honest manual testing evidence and stop before human result entry.
+
+## Prompt 16
+
+Time: 2026-06-03 22:25:03 +08:00
+Tool/Model: Codex / GPT-5
+Agent Role: Documentation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+I have manually filled the Actual Output, Result, and Bug Found fields in docs/test-cases.md based on real manual testing.
+
+Important:
+Do not change my actual outputs.
+Do not fabricate or rewrite my manual test results.
+Only review formatting and consistency.
+
+Please do the following:
+
+1. Re-read docs/test-cases.md.
+2. Run:
+   git status
+   git diff --stat
+3. Review formatting only.
+4. If formatting is acceptable, commit the human-filled test document with:
+   [Test] complete manual test results after human testing
+5. Update ai/prompts.md and ai/agent-log.md to record that the human manually filled the actual outputs.
+6. Do not falsely claim that AI generated the actual outputs.
+
+Then continue to Stage 15.
+
+Stage 15 goal:
+Update README.md and draft ai/reflection.md.
+
+README.md must include:
+
+* Project Overview
+* How to Compile and Run
+* Default Login Accounts
+* Implemented Features
+* Java Concepts Used
+* AI Usage Summary
+* Testing Summary
+* Known Limitations
+
+ai/reflection.md must include the required reflection questions, but personal answers should be marked for human editing if they require my personal experience.
+
+Important:
+Do not fabricate personal reflection.
+Do not claim I learned or felt something unless I confirm it.
+Use placeholders such as:
+[TO BE EDITED BY HUMAN]
+where personal reflection is required.
+
+After Stage 15:
+
+1. Update ai/prompts.md.
+2. Update ai/agent-log.md.
+3. Commit with:
+   [Docs] update README and draft AI reflection
+4. Link evidence commit as usual.
+5. Stop and ask me to manually review and edit ai/reflection.md before continuing to Stage 16.
+
+### AI Response Summary
+
+* Re-read `docs/test-cases.md` after the human filled `Actual Output`, `Result`, and `Bug Found`.
+* Ran `git status` and `git diff --stat`.
+* Reviewed formatting and consistency only, without changing the human-filled manual test results.
+* Committed the human-filled test document as commit `d0fd83015ba89f2ec57504c24159cb57ac4cab0c`.
+* Updated `README.md` with overview, compile/run steps, login accounts, features, Java concepts, AI usage, testing summary, and known limitations.
+* Drafted `ai/reflection.md` with required reflection questions and `[TO BE EDITED BY HUMAN]` placeholders for personal experience.
+* Updated `ai/prompts.md` and `ai/agent-log.md` to record Stage 15 and the human-owned manual testing results.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Human-filled manual test results are preserved as human evidence.
+* README explains how to compile, run, login, and understand the implemented features.
+* Reflection draft separates factual project evidence from personal reflection placeholders.
+
+Modified:
+
+* The README keeps limitations honest rather than presenting the project as a complete commercial system.
+* The reflection uses `[TO BE EDITED BY HUMAN]` for personal learning, confidence, and final opinion sections.
+
+Rejected:
+
+* Did not rewrite the human-filled actual outputs, results, or bug findings.
+* Did not claim AI generated the manual test results.
+* Did not fabricate personal feelings or learning outcomes.
+
+Reason:
+
+* Stage 15 should prepare final documentation while keeping human testing and personal reflection evidence honest.
