@@ -1046,3 +1046,163 @@ Rejected:
 Reason:
 
 * Fix stages should be minimal and evidence-based; changing stable code without a bug would add risk.
+
+## Prompt 15
+
+Time: 2026-06-03 21:46:39 +08:00
+Tool/Model: Codex / GPT-5
+Agent Role: Documentation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+The previous Codex conversation was lost because of a network issue, but the project files and Git history still exist.
+
+Do not start over.
+Do not delete files.
+Do not reset Git.
+Do not recreate the project.
+Do not rewrite existing code unless needed.
+
+Please recover the project context from the current repository.
+
+First, inspect the project state:
+
+1. Run:
+   git status
+2. Run:
+   git log --oneline --graph --decorate --all -30
+3. Inspect:
+   ai/prompts.md
+   ai/agent-log.md
+   plan.md
+   docs/design.md
+   docs/uml.md
+   README.md
+   src/
+
+Based on the Git history, the project appears to have reached Checkpoint 3.
+
+I manually tested the Checkpoint 3 core functions in the console program.
+
+Tested:
+
+* 0. Exit
+* 1. Login / Logout
+* 2. Player Lookup
+* 3. Team Overview
+* 4. Hero Details
+* 5. Equipment Statistics
+* 6. Match History
+* 7. Leaderboard
+* 8. Recommendation
+* 9. Admin Data Management
+* 10. Save Data
+* 11. Load Data
+* invalid input handling
+
+Manual testing result:
+I did not find any blocking issues. The core functions worked correctly during my manual testing.
+
+Now continue from Stage 14 only.
+
+Stage 14 goal:
+Create docs/test-cases.md with at least 15 manual test cases.
+
+Important rules:
+
+1. Do not fabricate Actual Output.
+2. Do not fabricate Result.
+3. Do not fabricate Bug Found.
+4. Use placeholders:
+   Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+   Result: [TO BE FILLED BY HUMAN]
+   Bug Found: [TO BE FILLED BY HUMAN]
+5. Each test case must include:
+
+   * Test ID
+   * Function Tested
+   * Input
+   * Expected Output
+   * Actual Output
+   * Result
+   * Bug Found
+
+Include test cases for:
+
+* admin login success
+* player login success
+* wrong password
+* player lookup by ID
+* player lookup by name
+* unknown player
+* team overview
+* hero details
+* equipment statistics
+* match history
+* leaderboard
+* recommendation feature
+* admin add player
+* admin edit player or hero
+* admin delete player
+* save data
+* load data
+* invalid menu input
+* exit
+
+Evidence rules:
+
+1. Update ai/prompts.md with this Stage 14 prompt.
+2. Update ai/agent-log.md under Testing/Reviewer Agent or Documentation Agent as appropriate.
+3. Run:
+   git status
+   git diff --stat
+4. Commit with:
+   [Test] create manual test cases with human actual output placeholders
+5. Replace Related Commit: PENDING with the real commit hash.
+6. Commit evidence update with:
+   [Docs] link test case stage evidence to Git commit
+
+After completing Stage 14, stop at Checkpoint 4.
+
+At Checkpoint 4, output:
+
+1. changed files
+2. latest commit hash
+3. list of test cases created
+4. fields that I must manually fill
+5. clear instruction that I should fill Actual Output, Result, and Bug Found manually
+6. do not continue to Stage 15 until I confirm that I have filled the manual test results.
+
+### AI Response Summary
+
+* Recovered the repository context from Git status, recent commit history, documentation, evidence files, and source files.
+* Confirmed the history had reached Checkpoint 3 after Stage 13.
+* Replaced the placeholder `docs/test-cases.md` with manual test cases covering login, lookup, team, hero, statistics, match history, leaderboard, recommendation, admin CRUD, save/load, invalid input, and exit.
+* Used human-only placeholders for `Actual Output`, `Result`, and `Bug Found`.
+* Updated Stage 14 evidence in `ai/prompts.md` and `ai/agent-log.md`.
+* Ran `git status` and `git diff --stat` before committing the Stage 14 test-case work.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Stage 14 continues from the existing Checkpoint 3 repository state.
+* Manual test cases include expected output guidance without filling actual human testing results.
+* Temporary player IDs are used for admin add, edit, and delete test cases to avoid depending on permanent sample-data changes.
+
+Modified:
+
+* Added more than 15 cases so each required function has a clear manual test.
+* Included both hero-based and player-based recommendation checks because both are implemented in the console program.
+
+Rejected:
+
+* Did not fabricate actual outputs, pass/fail results, or bug findings.
+* Did not change Java code or restart earlier stages.
+
+Reason:
+
+* Stage 14 should prepare honest manual testing evidence and stop before human result entry.

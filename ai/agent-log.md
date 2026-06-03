@@ -431,3 +431,30 @@ Human decision:
 Related commits:
 
 * 57ad503
+
+## Documentation Agent
+
+Stage:
+Stage 14 - Manual test cases
+
+Main contribution:
+
+* Recovered the current project context from Git history, existing documentation, evidence files, and source code.
+* Confirmed the repository had reached Checkpoint 3 before starting Stage 14.
+* Created detailed manual test cases in `docs/test-cases.md`.
+* Covered admin login, player login, logout, wrong password, player lookup, unknown player, team overview, hero details, equipment statistics, match history, leaderboard, recommendation, admin add/edit/delete player, save data, load data, invalid menu input, and exit.
+* Left `Actual Output`, `Result`, and `Bug Found` as human-only placeholders.
+
+Files involved:
+
+* docs/test-cases.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human manual testing after Checkpoint 4.
+
+Related commits:
+
+* PENDING
