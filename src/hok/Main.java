@@ -4,6 +4,7 @@ import hok.service.GameDataManager;
 import hok.service.AdminService;
 import hok.service.AuthenticationService;
 import hok.service.RankingService;
+import hok.service.RecommendationService;
 import hok.service.SearchService;
 import hok.storage.FileStorageService;
 import hok.util.AdminMenuHandler;
@@ -15,6 +16,7 @@ public class Main {
     private AdminService adminService;
     private AuthenticationService authService;
     private RankingService rankingService;
+    private RecommendationService recommendationService;
     private SearchService searchService;
     private FileStorageService storageService;
     private InputHelper inputHelper;
@@ -26,6 +28,7 @@ public class Main {
         adminService = new AdminService(dataManager);
         authService = new AuthenticationService(dataManager);
         rankingService = new RankingService(dataManager);
+        recommendationService = new RecommendationService(dataManager);
         searchService = new SearchService(dataManager);
         storageService = new FileStorageService("data");
         inputHelper = new InputHelper();
@@ -90,7 +93,7 @@ public class Main {
                 System.out.println(rankingService.getLeaderboardReport());
                 break;
             case 8:
-                showPlaceholder("Recommendation");
+                handleRecommendation();
                 break;
             case 9:
                 handleAdminDataManagement();
@@ -171,6 +174,19 @@ public class Main {
         } else {
             String keyword = inputHelper.readString("Enter team ID or name: ");
             System.out.println(rankingService.getMatchHistoryForTeam(keyword));
+        }
+    }
+
+    private void handleRecommendation() {
+        System.out.println("1. Recommend equipment for hero");
+        System.out.println("2. Recommend equipment for player");
+        int choice = inputHelper.readInt("Choose recommendation type: ", 1, 2);
+        if (choice == 1) {
+            String keyword = inputHelper.readString("Enter hero name or ID: ");
+            System.out.println(recommendationService.recommendEquipmentForHero(keyword));
+        } else {
+            String keyword = inputHelper.readString("Enter player ID or name: ");
+            System.out.println(recommendationService.recommendEquipmentForPlayer(keyword));
         }
     }
 }

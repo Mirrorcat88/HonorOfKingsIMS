@@ -851,3 +851,73 @@ Rejected:
 Reason:
 
 * Stage 10 should provide reliable file I/O evidence while keeping the format explainable.
+
+## Prompt 12
+
+Time: 2026-06-03 16:08:58 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 11: RecommendationService
+
+Goal:
+Implement a high-score recommendation feature.
+
+Create/update:
+
+* src/hok/service/RecommendationService.java
+* src/hok/Main.java
+* docs/design.md
+
+Feature options:
+
+1. Recommend equipment for a hero.
+2. Recommend equipment for a player based on owned heroes.
+3. Recommend heroes for a player based on type and win-rate data.
+
+Rules:
+
+1. Use a simple explainable scoring formula.
+2. Document the formula in docs/design.md.
+3. Keep logic understandable.
+4. Do not overcomplicate.
+
+Example formula:
+recommendationScore = compatibilityScore * 0.5 + equipmentRating * 0.3 + usageScore * 0.2
+
+### AI Response Summary
+
+* Implemented `RecommendationService` for equipment recommendations by hero or by player.
+* Wired menu option 8 to a recommendation submenu.
+* Used a simple scoring formula with compatibility, normalized rating, and normalized usage.
+* For player recommendations, compatibility is based on the proportion of owned heroes compatible with an item.
+* Updated `docs/design.md` with the implemented formula and normalization details.
+* Ran compile successfully with 23 Java source files.
+* Ran smoke tests for hero recommendation, player recommendation, and exit successfully.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Recommendation logic is kept in `RecommendationService`.
+* The formula is simple, explainable, and documented.
+* The feature supports both hero-based and player-based equipment recommendations.
+
+Modified:
+
+* Normalized rating and usage so the recommendation score is not dominated by raw usage count.
+* Did not implement hero recommendations because equipment recommendation already satisfies the high-score feature with less complexity.
+
+Rejected:
+
+* Did not implement combat simulation.
+* Did not add complex machine-learning-style recommendation logic.
+
+Reason:
+
+* Stage 11 should add a high-score extension that is useful but still easy to explain in coursework documentation.

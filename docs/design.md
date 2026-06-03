@@ -353,6 +353,15 @@ For player recommendations:
 
 The recommendation feature should stay simple and explainable. It should not try to simulate the full game.
 
+Stage 11 implementation note:
+
+* The implemented recommendation feature recommends equipment for a hero or for a player.
+* For hero recommendations, `compatibilityScore` is `1.0` when the item is directly compatible with the hero and `0.0` otherwise.
+* For player recommendations, `compatibilityScore` is the proportion of the player's owned heroes that are compatible with the item.
+* Rating is normalized as `averageRating / 5.0`.
+* Usage is normalized as `usageCount / maxUsageCount`.
+* The implemented formula is `recommendationScore = compatibilityScore * 0.5 + normalizedRating * 0.3 + normalizedUsage * 0.2`.
+
 ## 7. Storage Class
 
 ### FileStorageService

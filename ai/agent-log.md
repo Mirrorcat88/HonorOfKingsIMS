@@ -338,3 +338,31 @@ Human decision:
 Related commits:
 
 * f7e798f
+
+## Implementation Agent
+
+Stage:
+Stage 11 - RecommendationService
+
+Main contribution:
+
+* Implemented equipment recommendation for heroes and players.
+* Wired the recommendation submenu into the console app.
+* Documented the recommendation scoring formula and normalization details.
+* Compiled and smoke-tested both recommendation paths.
+
+Files involved:
+
+* src/hok/service/RecommendationService.java
+* src/hok/Main.java
+* docs/design.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING
