@@ -61,3 +61,80 @@ Rejected:
 Reason:
 
 * The project needs a clean foundation before planning, design, implementation, testing, and GitHub preparation.
+
+## Prompt 02
+
+Time: 2026-06-03 14:40:51 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Architect Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 1: plan.md
+
+Goal:
+Write a strong plan.md.
+
+plan.md must include:
+
+* Project Goal
+* Requirement Analysis
+* Required Java Concepts
+* Class Design
+* UML Draft Plan
+* Data Design
+* AI Usage Plan
+* Prompt Strategy
+* Development Timeline
+* Testing Plan
+* Risk Analysis
+* Final Reflection Placeholder
+
+Important:
+plan.md should sound like a human project plan, not a generic AI-generated essay.
+
+Mention:
+
+* console application first
+* GUI not prioritized
+* RecommendationService as high-score feature
+* CSV persistence
+* Git evidence
+* AI prompt evidence
+* manual testing evidence
+
+Stop at Checkpoint 1 after this stage.
+
+### AI Response Summary
+
+* Replaced the placeholder `plan.md` with a complete coursework project plan.
+* Covered project goal, requirement analysis, required Java concepts, class design, UML plan, data design, AI usage, prompt strategy, timeline, testing, risks, and reflection placeholder.
+* Prioritized a console application and explicitly rejected GUI work for now.
+* Included CSV persistence, RecommendationService, Git evidence, AI prompt evidence, and manual testing evidence as high-score submission priorities.
+* Ran the required compile step; because no Java source files exist yet, `javac` reported no source files.
+* Checked that `Main.java` does not exist yet, so the smoke test was not run.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* The plan uses a staged workflow with human checkpoints.
+* The plan keeps the project first-year friendly and console based.
+* The plan includes RecommendationService, CSV persistence, Git evidence, AI evidence, and manual testing evidence.
+
+Modified:
+
+* The compile command is documented with PowerShell quoting for `'@sources.txt'` to avoid the splatting issue.
+* The plan keeps data and features realistic instead of adding a GUI or advanced unrelated game mechanics.
+
+Rejected:
+
+* GUI implementation is not prioritized before core features are stable.
+* Manual test actual outputs are not fabricated.
+
+Reason:
+
+* The plan should maximize coursework marks while staying understandable and honest about AI-assisted development.
