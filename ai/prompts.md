@@ -643,3 +643,72 @@ Rejected:
 Reason:
 
 * Stage 7 should complete statistics and ranking features with clear formulas and predictable display output.
+
+## Prompt 09
+
+Time: 2026-06-03 15:54:00 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 8: AuthenticationService
+
+Goal:
+Implement login/logout and role-based permission.
+
+Create/update:
+
+* src/hok/service/AuthenticationService.java
+* src/hok/Main.java
+* src/hok/service/GameDataManager.java if needed
+
+Requirements:
+
+1. Simple login/logout.
+2. Admin and Player roles.
+3. Use Person currentUser where appropriate to demonstrate polymorphism.
+4. Admin can access Admin Data Management.
+5. Player cannot access Admin Data Management.
+6. Player can view public data and edit only their own basic information if implemented.
+7. Default accounts:
+
+   * admin / admin123
+   * p001 / player123
+8. Invalid login should not crash the program.
+
+### AI Response Summary
+
+* Implemented `AuthenticationService` with `Person currentUser` to demonstrate polymorphism.
+* Added login, logout, current-user summary, admin check, and player check methods.
+* Wired menu option 1 as Login / Logout.
+* Protected Admin Data Management so only admin users can access it.
+* Added `InputHelper.readYesNo()` for safe logout confirmation.
+* Verified default accounts `admin / admin123` and `p001 / player123`.
+* Ran compile successfully with 19 Java source files.
+* Ran smoke test for wrong password, admin login, admin access, logout, player login, player denial from admin management, and exit successfully.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* `AuthenticationService` owns authentication state instead of storing it directly in `Main`.
+* Admin and player roles are enforced for Admin Data Management.
+* `Person currentUser` is used as planned for polymorphism evidence.
+
+Modified:
+
+* Menu option 1 is labelled Login / Logout so a logged-in user can leave the session cleanly.
+* Added yes/no input handling to `InputHelper` for logout confirmation.
+
+Rejected:
+
+* Did not implement player profile editing in this stage because it is optional and admin CRUD is scheduled next.
+* Did not add password hashing because the coursework uses simple local demo accounts and no credential storage beyond the sample data.
+
+Reason:
+
+* Stage 8 should establish role-based access control before admin management features are implemented.

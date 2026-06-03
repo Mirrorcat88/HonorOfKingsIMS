@@ -34,6 +34,19 @@ public class InputHelper {
         return readInt("Choose an option: ", min, max);
     }
 
+    public boolean readYesNo(String prompt) {
+        while (true) {
+            String input = readString(prompt + " (y/n): ").toLowerCase();
+            if ("y".equals(input) || "yes".equals(input)) {
+                return true;
+            }
+            if ("n".equals(input) || "no".equals(input)) {
+                return false;
+            }
+            System.out.println("Please enter y or n.");
+        }
+    }
+
     public void close() {
         scanner.close();
     }

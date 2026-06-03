@@ -246,3 +246,31 @@ Human decision:
 Related commits:
 
 * b77427e
+
+## Implementation Agent
+
+Stage:
+Stage 8 - AuthenticationService
+
+Main contribution:
+
+* Implemented login, logout, current-user state, and role checks.
+* Demonstrated polymorphism with `Person currentUser`.
+* Protected Admin Data Management from player or unauthenticated access.
+* Compiled and smoke-tested wrong password, admin login, player login, logout, and access control.
+
+Files involved:
+
+* src/hok/service/AuthenticationService.java
+* src/hok/Main.java
+* src/hok/util/InputHelper.java
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

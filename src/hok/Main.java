@@ -1,12 +1,14 @@
 package hok;
 
 import hok.service.GameDataManager;
+import hok.service.AuthenticationService;
 import hok.service.RankingService;
 import hok.service.SearchService;
 import hok.util.InputHelper;
 
 public class Main {
     private GameDataManager dataManager;
+    private AuthenticationService authService;
     private RankingService rankingService;
     private SearchService searchService;
     private InputHelper inputHelper;
@@ -15,6 +17,7 @@ public class Main {
     public Main() {
         dataManager = new GameDataManager();
         dataManager.initializeData();
+        authService = new AuthenticationService(dataManager);
         rankingService = new RankingService(dataManager);
         searchService = new SearchService(dataManager);
         inputHelper = new InputHelper();
@@ -39,7 +42,8 @@ public class Main {
     private void showMainMenu() {
         System.out.println();
         System.out.println("===== Main Menu =====");
-        System.out.println("1. Login");
+        System.out.println("Current User: " + authService.getCurrentUserSummary());
+        System.out.println("1. Login / Logout");
         System.out.println("2. Player Lookup");
         System.out.println("3. Team Overview");
         System.out.println("4. Hero Details");
@@ -56,7 +60,7 @@ public class Main {
     private void handleMenuChoice(int choice) {
         switch (choice) {
             case 1:
-                showPlaceholder("Login");
+                handleLoginLogout();
                 break;
             case 2:
                 handlePlayerLookup();
@@ -80,7 +84,7 @@ public class Main {
                 showPlaceholder("Recommendation");
                 break;
             case 9:
-                showPlaceholder("Admin Data Management");
+                handleAdminDataManagement();
                 break;
             case 10:
                 showPlaceholder("Save Data");
@@ -98,6 +102,35 @@ public class Main {
 
     private void showPlaceholder(String featureName) {
         System.out.println(featureName + " will be implemented in a later stage.");
+    }
+
+    private void handleLoginLogout() {
+        if (authService.isLoggedIn()) {
+            boolean shouldLogout = inputHelper.readYesNo("Logout current user " + authService.getCurrentUserSummary() + "?");
+            if (shouldLogout) {
+                authService.logout();
+                System.out.println("Logged out successfully.");
+            } else {
+                System.out.println("Logout cancelled.");
+            }
+            return;
+        }
+
+        String username = inputHelper.readString("Username: ");
+        String password = inputHelper.readString("Password: ");
+        if (authService.login(username, password)) {
+            System.out.println("Login successful. Current user: " + authService.getCurrentUserSummary());
+        } else {
+            System.out.println("Login failed. Please check username and password.");
+        }
+    }
+
+    private void handleAdminDataManagement() {
+        if (!authService.isAdmin()) {
+            System.out.println("Access denied. Please login as an admin to use Admin Data Management.");
+            return;
+        }
+        showPlaceholder("Admin Data Management");
     }
 
     private void handlePlayerLookup() {
