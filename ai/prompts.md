@@ -306,3 +306,94 @@ Rejected:
 Reason:
 
 * Stage 3 should provide a clean, compilable model foundation before data management and service features are implemented.
+
+## Prompt 05
+
+Time: 2026-06-03 15:35:44 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 4: DataInitializer and GameDataManager
+
+Goal:
+Implement initial dataset and central data management.
+
+Create/update:
+
+* src/hok/util/DataInitializer.java
+* src/hok/service/GameDataManager.java
+
+DataInitializer must create:
+
+* at least 3 teams
+* each team has at least 5 players
+* at least 15 players total
+* at least 15 heroes
+* at least 20 equipment items
+* at least 10 match records
+* reasonable hero-equipment compatibility
+* reasonable player-hero ownership
+
+GameDataManager should manage:
+
+* players
+* admins
+* heroes
+* equipment
+* teams
+* match records
+
+Required methods:
+
+* initializeData()
+* getAllPlayers()
+* getAllAdmins()
+* getAllHeroes()
+* getAllEquipment()
+* getAllTeams()
+* getAllMatchRecords()
+* findPlayerById()
+* findPlayerByName()
+* findTeamById()
+* findTeamByName()
+* findHeroByName()
+* findEquipmentByName()
+* basic add/edit/delete operations where appropriate
+
+### AI Response Summary
+
+* Implemented `DataInitializer` with 1 admin, 3 teams, 15 players, 15 heroes, 20 equipment items, and 10 match records.
+* Ensured every team has 5 players, every player owns at least 3 heroes, and every hero has at least 2 compatible equipment items.
+* Implemented `GameDataManager` to manage players, admins, heroes, equipment, teams, and match records.
+* Added list-based storage plus `HashMap` indexes for faster lookup by ID, name, and username where appropriate.
+* Added find, add, update, delete, setter, clear, and refresh methods needed by later services and storage.
+* Kept relationships ID-based to match the reviewed design and future CSV persistence.
+* Ran compile successfully with 14 Java source files.
+* Checked that `Main.java` does not exist yet, so no smoke test was run.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* The default data meets the required dataset sizes.
+* `GameDataManager` centralizes in-memory data rather than scattering collections across services.
+* Lookup maps are included because the human-reviewed plan allowed `HashMap` for faster ID or name search.
+
+Modified:
+
+* Added extra lookup methods such as username and ID lookups to support upcoming authentication, storage, and admin features.
+* Added setters for full list replacement so CSV loading can replace data cleanly later.
+
+Rejected:
+
+* Did not implement menu, search reports, authentication, or file persistence in this stage.
+* Did not add complex relationship cleanup when deleting records yet; later admin management will warn about simple delete behavior.
+
+Reason:
+
+* Stage 4 should provide stable sample data and central collection management before menu and service features are added.
