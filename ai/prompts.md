@@ -1303,3 +1303,93 @@ Rejected:
 Reason:
 
 * Stage 15 should prepare final documentation while keeping human testing and personal reflection evidence honest.
+
+## Prompt 17
+
+Time: 2026-06-03 22:56:32 +08:00
+Tool/Model: Codex / GPT-5
+Agent Role: Documentation Agent
+Related Commit: c88a2be8546c6892638677148f465b60f5fedfca
+
+### My Prompt
+
+I have manually reviewed and edited ai/reflection.md. I filled Section 7 and Section 8 with my real reflection and removed remaining [TO BE EDITED BY HUMAN] placeholders where appropriate.
+
+Important:
+Do not rewrite my reflection.
+Do not remove my personal answers.
+Only review formatting and consistency.
+
+Please do the following:
+1. Re-read ai/reflection.md.
+2. Run:
+   git status
+   git diff --stat
+3. Commit the human-edited reflection with:
+   [Docs] complete final AI reflection after human review
+4. Update ai/prompts.md and ai/agent-log.md to record that the final reflection was manually reviewed and edited by the human.
+5. Link evidence commit as usual.
+
+Then continue to Stage 16.
+
+Stage 16 goal:
+Export Git history.
+
+Run:
+git log --oneline --graph --decorate --all > git-history.txt
+
+Commit with:
+[Docs] export final git history
+
+Then continue to Stage 17.
+
+Stage 17 goal:
+Final pre-push review.
+
+Do not push to GitHub yet.
+
+Run:
+- git status
+- git log --oneline --graph --decorate --all -30
+- check whether git-history.txt exists
+- check final files:
+  src/
+  docs/
+  ai/
+  data/
+  README.md
+  plan.md
+  git-history.txt
+  .gitignore
+
+Then stop at Checkpoint 5 and ask for my explicit confirmation before GitHub push.
+
+### AI Response Summary
+
+* Re-read `ai/reflection.md` after the human review and edits.
+* Ran `git status` and `git diff --stat`.
+* Reviewed formatting and consistency only, without rewriting human personal reflection.
+* Committed the human-edited reflection as commit `c88a2be8546c6892638677148f465b60f5fedfca`.
+* Recorded that the final reflection was manually reviewed and edited by the human.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* The final reflection now includes human personal reflection and should remain human-owned.
+* AI evidence should record the human review without claiming AI wrote the personal answers.
+
+Modified:
+
+* No reflection wording was modified by AI in this step.
+
+Rejected:
+
+* Did not rewrite or remove human personal reflection.
+* Did not push to GitHub.
+
+Reason:
+
+* Final reflection evidence must preserve the difference between AI drafting support and human personal review.
