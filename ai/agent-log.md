@@ -98,3 +98,41 @@ Related commits:
 
 * 08fd501
 * eaad737
+
+## Implementation Agent
+
+Stage:
+Stage 3 - model classes, enums, and interfaces
+
+Main contribution:
+
+* Implemented all required model classes with private fields, constructors, getters, setters, and simple helper methods.
+* Implemented required enums and the `Reportable` interface.
+* Used inheritance through `Person`, `Player`, and `Admin`.
+* Used interface implementation through reportable model classes.
+* Compiled the model layer successfully after creating a Java-readable UTF-8 argfile.
+
+Files involved:
+
+* src/hok/model/Person.java
+* src/hok/model/Player.java
+* src/hok/model/Admin.java
+* src/hok/model/Hero.java
+* src/hok/model/Equipment.java
+* src/hok/model/Team.java
+* src/hok/model/MatchRecord.java
+* src/hok/enums/Role.java
+* src/hok/enums/HeroType.java
+* src/hok/enums/EquipmentType.java
+* src/hok/enums/MatchResult.java
+* src/hok/interfacepkg/Reportable.java
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

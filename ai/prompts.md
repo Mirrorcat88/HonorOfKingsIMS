@@ -231,3 +231,78 @@ Rejected:
 Reason:
 
 * A clear architecture draft should be reviewed before Java implementation begins, reducing the chance of a giant `Main.java` or confusing data relationships.
+
+## Prompt 04
+
+Time: 2026-06-03 15:29:04 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 3: model classes, enums, and interfaces
+
+Goal:
+Implement core model layer only.
+
+Create/update:
+
+* src/hok/model/Person.java
+* src/hok/model/Player.java
+* src/hok/model/Admin.java
+* src/hok/model/Hero.java
+* src/hok/model/Equipment.java
+* src/hok/model/Team.java
+* src/hok/model/MatchRecord.java
+* src/hok/enums/Role.java
+* src/hok/enums/HeroType.java
+* src/hok/enums/EquipmentType.java
+* src/hok/enums/MatchResult.java
+* src/hok/interfacepkg/Reportable.java
+
+Rules:
+
+1. Person must be abstract.
+2. Player and Admin must extend Person.
+3. All fields should be private.
+4. Use constructors, getters, setters, and useful methods.
+5. Use List or ArrayList where appropriate.
+6. Avoid complex business logic in model classes.
+7. Use enum values meaningfully.
+8. Use interface meaningfully.
+
+### AI Response Summary
+
+* Implemented the required model classes: `Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, and `MatchRecord`.
+* Implemented the required enums: `Role`, `HeroType`, `EquipmentType`, and `MatchResult`.
+* Implemented the `Reportable` interface and used it in `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`.
+* Made `Person` abstract and made `Player` and `Admin` extend it.
+* Kept fields private and added constructors, getters, setters, and small helper methods for hero ownership, compatibility, team membership, match involvement, and report summaries.
+* Stored relationships by ID lists to match the reviewed design and future CSV persistence.
+* Ran compile successfully after regenerating `sources.txt` as UTF-8 without BOM for `javac`.
+* Checked that `Main.java` does not exist yet, so no smoke test was run.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* The model layer follows the reviewed design and required class list.
+* `Reportable` is used meaningfully without forcing `Admin` to implement public display reports.
+* ID-based relationships are used for players, heroes, equipment, teams, and match records.
+
+Modified:
+
+* Constructors use simple setter validation for counts and equipment rating where helpful.
+* The compile command required a UTF-8-without-BOM `sources.txt` because PowerShell redirection caused `javac` argfile parsing errors once source paths existed.
+
+Rejected:
+
+* Did not add service, storage, menu, or data initialization logic in this stage.
+* Did not add complex business rules to model classes.
+
+Reason:
+
+* Stage 3 should provide a clean, compilable model foundation before data management and service features are implemented.
