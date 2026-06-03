@@ -117,7 +117,7 @@ Stop at Checkpoint 1 after this stage.
 
 ### My Decision
 
-Draft for human confirmation.
+Human reviewed and edited `plan.md` on 2026-06-03 15:04:48 +08:00.
 
 Accepted:
 
@@ -129,6 +129,11 @@ Modified:
 
 * The compile command is documented with PowerShell quoting for `'@sources.txt'` to avoid the splatting issue.
 * The plan keeps data and features realistic instead of adding a GUI or advanced unrelated game mechanics.
+* Human strengthened the data requirements so each player should own at least 3 heroes and each hero should have at least 2 compatible equipment items.
+* Human clarified that `Reportable` should be implemented by several model classes.
+* Human added `HashMap` as an optional collection for faster lookup by ID or name.
+* Human clarified that CSV relationships should be stored using IDs.
+* Human added a clear target of at least 12 meaningful Git commits with required prefixes.
 
 Rejected:
 

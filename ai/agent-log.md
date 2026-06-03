@@ -33,7 +33,10 @@ Files involved:
 
 Human decision:
 
-* Pending human confirmation.
+* Human reviewed and edited `plan.md` after Checkpoint 1.
+* Human accepted the staged console-first plan.
+* Human modified the plan to strengthen data ownership, interface usage, lookup collections, CSV ID relationships, and Git evidence expectations.
+* Human rejected fabricating manual test evidence and did not request GUI work.
 
 Related commits:
 

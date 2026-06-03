@@ -31,8 +31,8 @@ The project data must include at least:
 * 15 heroes.
 * 20 equipment items.
 * 10 match records.
-* Several owned heroes for each player where possible.
-* Compatible equipment records for heroes where possible.
+* Each player should own at least 3 heroes.
+* Each hero should have at least 2 compatible equipment items.
 
 The program should handle invalid input gracefully. It should not crash if the user types the wrong menu option, enters an unknown player name, or tries to load a missing data file.
 
@@ -44,10 +44,10 @@ This project will demonstrate the following Java concepts:
 | --- | --- |
 | Abstract class | `Person` will be abstract because both players and admins are people but should not be created as plain `Person` objects. |
 | Inheritance | `Player` and `Admin` will extend `Person`. |
-| Interface | `Reportable` will define a method for producing display summaries. |
+| Interface | `Reportable` will define a method for producing display summaries and will be implemented by model classes such as `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`. |
 | Encapsulation | Model fields will be private with constructors, getters, setters, and controlled update methods. |
 | Polymorphism | The current logged-in user can be stored as a `Person`, while the real object may be a `Player` or `Admin`. |
-| Collections | `ArrayList` and `List` will store players, heroes, teams, equipment, and match records. |
+| Collections | `ArrayList` and `List` will store ordered data, while `HashMap` can support faster lookup by ID or name. |
 | Exception handling | Input errors and file I/O errors will be handled with `try-catch` blocks. |
 | File I/O | CSV save and load will be implemented in `FileStorageService`. |
 | Enums | `Role`, `HeroType`, `EquipmentType`, and `MatchResult` will make fixed categories clearer and safer. |
@@ -121,6 +121,8 @@ The CSV persistence design will save separate files in the `data/` folder, likel
 
 The format should use simple comma-separated text and avoid external libraries. If a data file is missing, the program should show a warning and continue using initialized data where possible.
 
+Relationships between data files should be stored using IDs rather than full object text. For example, `teams.csv` can store player IDs, `players.csv` can store owned hero IDs, and `matches.csv` can store team IDs, hero IDs, and MVP player ID. This makes the file format easier to save, load, debug, and explain.
+
 ## 7. AI Usage Plan
 
 AI will be used as a project assistant, not as a replacement for human review. The AI will help with planning, design, implementation, review, fixes, and documentation. However, the human student must still review key documents and manually test the final program.
@@ -183,6 +185,8 @@ The planned stages are:
 | 17 | Run final pre-push review and stop before GitHub push. |
 
 Commits should be meaningful and stage-based, not one giant commit at the end.
+
+The final Git history should contain at least 12 meaningful commits. Commit messages should use clear prefixes such as `[Human]`, `[AI-Architect]`, `[AI-Implementation]`, `[AI-Review]`, `[Fix]`, `[Test]`, and `[Docs]` to show the development process.
 
 ## 10. Testing Plan
 
