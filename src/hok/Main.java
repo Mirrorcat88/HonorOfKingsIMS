@@ -1,16 +1,19 @@
 package hok;
 
 import hok.service.GameDataManager;
+import hok.service.SearchService;
 import hok.util.InputHelper;
 
 public class Main {
     private GameDataManager dataManager;
+    private SearchService searchService;
     private InputHelper inputHelper;
     private boolean running;
 
     public Main() {
         dataManager = new GameDataManager();
         dataManager.initializeData();
+        searchService = new SearchService(dataManager);
         inputHelper = new InputHelper();
         running = true;
     }
@@ -53,13 +56,13 @@ public class Main {
                 showPlaceholder("Login");
                 break;
             case 2:
-                showPlaceholder("Player Lookup");
+                handlePlayerLookup();
                 break;
             case 3:
-                showPlaceholder("Team Overview");
+                handleTeamOverview();
                 break;
             case 4:
-                showPlaceholder("Hero Details");
+                handleHeroDetails();
                 break;
             case 5:
                 showPlaceholder("Equipment Statistics");
@@ -92,5 +95,20 @@ public class Main {
 
     private void showPlaceholder(String featureName) {
         System.out.println(featureName + " will be implemented in a later stage.");
+    }
+
+    private void handlePlayerLookup() {
+        String keyword = inputHelper.readString("Enter player ID or name: ");
+        System.out.println(searchService.getPlayerLookupReport(keyword));
+    }
+
+    private void handleTeamOverview() {
+        String keyword = inputHelper.readString("Enter team ID or name: ");
+        System.out.println(searchService.getTeamOverviewReport(keyword));
+    }
+
+    private void handleHeroDetails() {
+        String heroName = inputHelper.readString("Enter hero name or ID: ");
+        System.out.println(searchService.getHeroDetailsReport(heroName));
     }
 }

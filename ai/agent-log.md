@@ -190,3 +190,30 @@ Human decision:
 Related commits:
 
 * 83abcc7
+
+## Implementation Agent
+
+Stage:
+Stage 6 - SearchService
+
+Main contribution:
+
+* Implemented player lookup, team overview, and hero details reports.
+* Wired the relevant main menu options to service methods.
+* Handled missing records with friendly messages.
+* Compiled successfully and smoke-tested the three search features.
+
+Files involved:
+
+* src/hok/service/SearchService.java
+* src/hok/Main.java
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

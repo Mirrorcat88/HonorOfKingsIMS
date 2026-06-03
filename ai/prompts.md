@@ -472,3 +472,74 @@ Rejected:
 Reason:
 
 * Stage 5 should prove the console application can run safely before feature services are connected.
+
+## Prompt 07
+
+Time: 2026-06-03 15:44:15 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Implementation Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 6: SearchService
+
+Goal:
+Implement core search features.
+
+Create/update:
+
+* src/hok/service/SearchService.java
+* src/hok/Main.java if needed
+
+Features:
+
+1. Player Lookup by ID or name:
+   Display player ID, name, team, level, win rate, owned heroes, and equipment/compatible equipment information.
+
+2. Team Overview by ID or name:
+   Display team name, members, average level, total matches, win rate, and top player.
+
+3. Hero Details by name:
+   Display hero name, hero type, base stats, compatible equipment, and players who own this hero.
+
+Rules:
+
+* Keep search logic in SearchService.
+* Main.java should only call SearchService.
+* Handle unknown input gracefully.
+* Search by name should be case-insensitive and trim extra spaces.
+
+### AI Response Summary
+
+* Implemented `SearchService` with player lookup, team overview, and hero details reports.
+* Wired menu options 2, 3, and 4 in `Main.java` to call `SearchService`.
+* Player lookup supports ID or name and displays team, level, match count, win rate, owned heroes, and compatible equipment.
+* Team overview supports ID or name and displays members, average level, matches, wins, win rate, and top player.
+* Hero details supports name or ID and displays type, stats, compatible equipment, and owning players.
+* Unknown records return friendly not-found messages instead of crashing.
+* Ran compile successfully with 17 Java source files.
+* Ran smoke test for player lookup, team overview, hero details, and exit successfully.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Search logic is kept in `SearchService`.
+* `Main.java` only asks for input and prints service reports.
+* Search input is trimmed and supports case-insensitive lookup through `GameDataManager`.
+
+Modified:
+
+* Hero details also accepts hero ID as a useful fallback, although the requirement mainly asks for name.
+* Team top player uses win rate, then level, then name as a simple tie rule.
+
+Rejected:
+
+* Did not implement ranking, authentication, storage, recommendations, or admin CRUD in this stage.
+
+Reason:
+
+* Stage 6 should complete the core read-only search features while preserving service separation.
