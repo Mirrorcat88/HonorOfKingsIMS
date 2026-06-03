@@ -366,3 +366,43 @@ Human decision:
 Related commits:
 
 * c442e76
+
+## Testing/Reviewer Agent
+
+Stage:
+Stage 12 - Strict reviewer pass
+
+Main contribution:
+
+* Reviewed required model classes, enums, interface usage, inheritance, encapsulation, collections, exception handling, file I/O, and polymorphism evidence.
+* Verified dataset counts from `DataInitializer`: 3 teams, 15 players, 15 heroes, 20 equipment items, and 10 match records.
+* Verified core functions are implemented: login/logout, player lookup, team overview, hero details, equipment statistics, match history, leaderboard, admin data management, save/load data, and recommendation.
+* Verified compile success with 23 Java source files.
+* Ran broad smoke testing for major menu features.
+* Verified Git history has more than 12 meaningful commits.
+
+Reviewer findings:
+
+* Must-fix issues: none found in the automated review pass.
+* Should-fix issues: none requiring code changes before Checkpoint 3.
+* Known limitation: CSV parsing uses a simple comma-split format, so commas are sanitized to spaces during save.
+* Known limitation: admin deletes warn but do not cascade cleanup across all related ID references.
+* Known limitation: player match history is based on the player's current team because match records store teams and hero IDs, not detailed player-to-hero participation.
+* Known limitation: admin edit forms require re-entering full records rather than editing one field at a time.
+* Future documentation work: `docs/test-cases.md`, `README.md`, and `ai/reflection.md` are still scheduled for later stages and should not contain fabricated manual outputs.
+
+Files involved:
+
+* src/
+* data/
+* docs/design.md
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Pending human confirmation.
+
+Related commits:
+
+* PENDING

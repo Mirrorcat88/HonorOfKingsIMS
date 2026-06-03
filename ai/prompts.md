@@ -921,3 +921,72 @@ Rejected:
 Reason:
 
 * Stage 11 should add a high-score extension that is useful but still easy to explain in coursework documentation.
+
+## Prompt 13
+
+Time: 2026-06-03 16:21:18 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Testing/Reviewer Agent
+Related Commit: PENDING
+
+### My Prompt
+
+Stage 12: Strict reviewer pass
+
+Goal:
+Review the whole project against requirements.
+
+Use Testing/Reviewer Agent.
+
+Do not rewrite code during the review.
+
+Check:
+
+1. Required classes.
+2. Required Java concepts.
+3. Required dataset sizes.
+4. Required functions.
+5. Authentication and permissions.
+6. File I/O.
+7. Recommendation feature.
+8. Risk of giant Main.java.
+9. Null pointer risks.
+10. Data consistency risks.
+11. Whether code is understandable for a first-year Java student.
+12. Whether evidence files are complete.
+13. Whether Git history is meaningful.
+
+Output reviewer findings into ai/agent-log.md.
+
+### AI Response Summary
+
+* Reviewed required classes, Java concepts, dataset sizes, functions, authentication, file I/O, recommendation feature, code organization, evidence files, and Git history.
+* Verified the project compiles successfully with 23 Java source files.
+* Ran a broad smoke test covering admin login, player lookup, team overview, hero details, equipment statistics, match history, leaderboard, recommendation, save data, load data, and exit.
+* Confirmed dataset source counts: 3 teams, 15 players, 15 heroes, 20 equipment items, and 10 match records.
+* Confirmed Git history has 27 commits at review time, exceeding the 12 meaningful commit target.
+* Found no must-fix functional bugs from the automated review pass.
+* Recorded limitations: CSV parser is intentionally simple, delete operations do not cascade relationship cleanup, player match history is team-based, and admin edit forms require re-entering full records.
+
+### My Decision
+
+Draft for human confirmation.
+
+Accepted:
+
+* Core implementation appears to satisfy the functional and Java-concept requirements.
+* Service separation is acceptable; `Main.java` is not a giant class.
+* Existing limitations are honest and documented enough for this stage.
+
+Modified:
+
+* Stage 13 can be a no-code fix stage unless a final sanity pass identifies a small polish issue.
+
+Rejected:
+
+* No broad redesign is needed.
+* No fabricated manual test results are added.
+
+Reason:
+
+* The reviewer pass found the project stable enough to proceed to the minimal-fix checkpoint workflow.
