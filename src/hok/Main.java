@@ -3,6 +3,7 @@ package hok;
 import hok.service.GameDataManager;
 import hok.service.AdminService;
 import hok.service.AuthenticationService;
+import hok.service.PlayerProfileService;
 import hok.service.RankingService;
 import hok.service.RecommendationService;
 import hok.service.SearchService;
@@ -15,6 +16,7 @@ public class Main {
     private AdminMenuHandler adminMenuHandler;
     private AdminService adminService;
     private AuthenticationService authService;
+    private PlayerProfileService playerProfileService;
     private RankingService rankingService;
     private RecommendationService recommendationService;
     private SearchService searchService;
@@ -27,6 +29,7 @@ public class Main {
         dataManager.initializeData();
         adminService = new AdminService(dataManager);
         authService = new AuthenticationService(dataManager);
+        playerProfileService = new PlayerProfileService(dataManager, authService);
         rankingService = new RankingService(dataManager);
         recommendationService = new RecommendationService(dataManager);
         searchService = new SearchService(dataManager);
@@ -45,7 +48,7 @@ public class Main {
         System.out.println("Honor of Kings Information Management System");
         while (running) {
             showMainMenu();
-            int choice = inputHelper.readMenuChoice(0, 11);
+            int choice = inputHelper.readMenuChoice(0, 12);
             handleMenuChoice(choice);
         }
         System.out.println("Goodbye.");
@@ -66,6 +69,7 @@ public class Main {
         System.out.println("9. Admin Data Management");
         System.out.println("10. Save Data");
         System.out.println("11. Load Data");
+        System.out.println("12. Edit My Profile");
         System.out.println("0. Exit");
     }
 
@@ -107,6 +111,9 @@ public class Main {
                 authService.logout();
                 System.out.println(storageService.getLastMessage());
                 System.out.println("Current user logged out after loading data.");
+                break;
+            case 12:
+                handleEditMyProfile();
                 break;
             case 0:
                 running = false;
@@ -188,5 +195,18 @@ public class Main {
             String keyword = inputHelper.readString("Enter player ID or name: ");
             System.out.println(recommendationService.recommendEquipmentForPlayer(keyword));
         }
+    }
+
+    private void handleEditMyProfile() {
+        if (!playerProfileService.canEditCurrentPlayer()) {
+            System.out.println(playerProfileService.getEditAccessMessage());
+            return;
+        }
+
+        System.out.println("===== Edit My Profile =====");
+        System.out.println("Only your name and password can be changed.");
+        String newName = inputHelper.readString("New name (leave blank to keep current): ");
+        String newPassword = inputHelper.readString("New password (leave blank to keep current): ");
+        System.out.println(playerProfileService.updateCurrentPlayerProfile(newName, newPassword));
     }
 }
