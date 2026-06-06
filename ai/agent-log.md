@@ -538,3 +538,203 @@ Related commits:
 
 * c88a2be8546c6892638677148f465b60f5fedfca
 
+## Fix Agent
+
+Stage:
+Final compliance fix pass - documentation cleanup
+
+Main contribution:
+
+* Cleaned README compile/run instructions so the project can compile from a PowerShell path that contains spaces.
+* Removed unfinished reflection markers and draft wording from `ai/reflection.md`.
+* Fixed the broken TC-014 actual-output line break without changing the human-filled result.
+* Replaced old agent-log pending wording with final evidence wording that does not invent new human actions.
+
+Files involved:
+
+* README.md
+* ai/reflection.md
+* docs/test-cases.md
+* ai/agent-log.md
+
+Status:
+
+* Completed. Final acceptance is pending human review.
+
+Related commits:
+
+* 64bfe3b
+
+## Implementation Agent
+
+Stage:
+Final compliance fix pass - limited player profile editing
+
+Main contribution:
+
+* Added `PlayerProfileService`.
+* Added menu option `12. Edit My Profile`.
+* Limited player self-editing to name and password.
+* Blocked unauthenticated users and admin users from player self-edit.
+* Kept restricted fields unchanged: ID, role, team, level, win count, match count, and owned heroes.
+
+Files involved:
+
+* src/hok/Main.java
+* src/hok/service/PlayerProfileService.java
+
+Status:
+
+* Completed. New manual actual outputs are pending human testing.
+
+Related commits:
+
+* 196b372
+
+## Implementation Agent
+
+Stage:
+Final compliance fix pass - enhanced match history
+
+Main contribution:
+
+* Added last-N match history input.
+* Limited displayed match records to the requested number when enough matches exist.
+* Displayed all available matches when fewer than the requested number exist.
+* Added hero pick rate summary for displayed matches.
+* Kept match-history calculations inside `RankingService`.
+
+Files involved:
+
+* src/hok/Main.java
+* src/hok/service/RankingService.java
+
+Status:
+
+* Completed. New manual actual outputs are pending human testing.
+
+Related commits:
+
+* a629692
+
+## Architect Agent
+
+Stage:
+Final compliance fix pass - architecture requirement mapping
+
+Main contribution:
+
+* Created an architecture map linking coursework requirements to model classes, Java concepts, core services, persistence, recommendation logic, player self-edit, and match-history enhancements.
+
+Files involved:
+
+* docs/architecture-requirement-map.md
+
+Status:
+
+* Completed. Final acceptance is pending human review.
+
+Related commits:
+
+* b98c2bf
+
+## Architect Agent
+
+Stage:
+Final compliance fix pass - architecture risk review
+
+Main contribution:
+
+* Reviewed architecture risks: giant `Main.java`, unclear ID relationships, CSV loading inconsistency, admin delete reference limits, recommendation complexity, GUI scope risk, and first-year explainability.
+* Explained why the console service-based design remains safer for final submission.
+
+Files involved:
+
+* docs/architecture-risk-review.md
+
+Status:
+
+* Completed. Final acceptance is pending human review.
+
+Related commits:
+
+* 37bd583
+
+## Architect Agent
+
+Stage:
+Final compliance fix pass - service separation and UML verification
+
+Main contribution:
+
+* Verified the abstract `Person` model, `Player` and `Admin` inheritance, meaningful `Reportable` use, service separation, storage separation, `Main.java` menu boundary, `GameDataManager` data ownership, and separation between recommendation and ranking logic.
+
+Files involved:
+
+* docs/service-separation-review.md
+
+Status:
+
+* Completed. Final acceptance is pending human review.
+
+Related commits:
+
+* cd6d330
+
+## Testing/Reviewer Agent
+
+Stage:
+Final compliance fix pass - Git and manual test evidence
+
+Main contribution:
+
+* Added a final Git compliance audit confirming more than 12 meaningful commits and at least 3 clearly marked `[AI-Architect]` commits.
+* Added new manual test cases for player self-edit and enhanced match history.
+* Left new final compliance test actual outputs as human-only fields.
+
+Files involved:
+
+* docs/final-git-compliance-audit.md
+* docs/test-cases.md
+
+Status:
+
+* Completed. Manual actual outputs for the newly added final compliance tests are pending human testing.
+
+Related commits:
+
+* 1d3c6b4
+* 89c6f32
+
+## Documentation Agent
+
+Stage:
+Final compliance fix pass - final documentation and history evidence
+
+Main contribution:
+
+* Updated README feature and compile/run documentation.
+* Updated design documentation for player profile editing, last-N match history, and hero pick rate.
+* Added final human-review evidence using only facts already provided by the human.
+* Refreshed `git-history.txt` after final compliance commits.
+* Updated `ai/prompts.md` and `ai/agent-log.md` for this final fix pass.
+
+Files involved:
+
+* README.md
+* docs/design.md
+* docs/final-human-review.md
+* git-history.txt
+* ai/prompts.md
+* ai/agent-log.md
+
+Status:
+
+* Completed. Final acceptance and new manual test results are pending human review/testing.
+
+Related commits:
+
+* 64bfe3b
+* 0ff997b
+* deeb2b6
+

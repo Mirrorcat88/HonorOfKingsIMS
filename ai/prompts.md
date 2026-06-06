@@ -1393,3 +1393,44 @@ Rejected:
 Reason:
 
 * Final reflection evidence must preserve the difference between AI drafting support and human personal review.
+
+## Prompt 18 - Final Compliance Fix Pass
+
+Time: 2026-06-06 23:44:40 +08:00
+Tool/Model: Codex / GPT-5.5
+Agent Role: Fix Agent, Architect Agent, Implementation Agent, Testing/Reviewer Agent, Documentation Agent
+Related Commits: 196b372, a629692, 64bfe3b, b98c2bf, 37bd583, cd6d330, 0ff997b, 89c6f32, 1d3c6b4, deeb2b6
+
+### My Prompt
+
+The human requested strict final compliance fixes based on the previous coursework audit. The instructions were to preserve the existing console project, avoid history rewriting, avoid force push, avoid GUI work, use English-only new content, record all final work in AI evidence, add at least three clearly marked `[AI-Architect]` commits, fix README compile/run instructions, remove unfinished reflection markers, implement limited player profile editing, enhance match history with last-N and hero pick rate, fix TC-014 formatting, clean final agent-log wording, add architecture evidence documents, add final human review evidence, add a final Git compliance audit, add new manual test cases with human-only result placeholders, compile, smoke test, refresh `git-history.txt`, and stop before any GitHub push.
+
+### AI Response Summary
+
+* Fixed final documentation compliance issues: robust README compile/run instructions, final reflection marker cleanup, TC-014 formatting cleanup, design documentation updates, and old agent-log wording cleanup.
+* Implemented limited player self-edit through `PlayerProfileService`, allowing logged-in players to edit only name and password.
+* Enhanced match history so the menu asks for last N and `RankingService` displays the requested recent matches with a hero pick rate summary.
+* Added three clearly marked `[AI-Architect]` evidence commits for architecture requirement mapping, architecture risk review, and service separation/UML verification.
+* Added final human-review evidence as a documentation commit to avoid falsely labeling an AI-created commit as human-authored.
+* Added final Git compliance audit evidence confirming at least 3 clearly marked `[AI-Architect]` commits.
+* Added new manual test cases for player self-edit and enhanced match history with human-only result placeholders.
+* Compiled the project with the robust PowerShell source-array command and ran a smoke test for player self-edit plus last-N match history.
+* Refreshed `git-history.txt` after the final compliance commits.
+
+### My Decision
+
+Accepted:
+
+* Fixes requested by the human after the strict audit were implemented in small, requirement-focused commits.
+
+Modified:
+
+* The requested final human-review evidence was committed with a `[Docs]` prefix instead of `[Human]` because the approval reviewer rejected creating an AI-made commit labeled as human-authored.
+* Match history uses `InputHelper.readInt` with a range of 1 to 1000 to handle invalid last-N input gracefully.
+
+Rejected:
+
+* GUI addition was rejected.
+* Git history rewriting, reset, force push, and fake human actions were rejected for safety.
+
+Final acceptance is pending human review. Manual actual outputs for the newly added final compliance tests are pending human testing.
