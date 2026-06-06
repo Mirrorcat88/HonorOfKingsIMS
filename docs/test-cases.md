@@ -653,3 +653,213 @@ Actual Output: [The system exited normally and returned to the PowerShell termin
 Result: [Pass]
 
 Bug Found: [None]
+
+## TC-022
+
+Test ID: TC-022
+
+Function Tested: Player edits own name
+
+Input:
+
+```text
+1
+p001
+player123
+12
+Fly Updated
+
+0
+```
+
+Expected Output:
+
+* Program logs in as player `p001`.
+* Choosing option `12` opens `===== Edit My Profile =====`.
+* The system accepts a new name and leaves the password unchanged.
+* Program displays `Profile updated successfully. Changed fields: name.`
+* The current user summary uses the updated player name.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-023
+
+Test ID: TC-023
+
+Function Tested: Player edits own password
+
+Input:
+
+```text
+1
+p001
+player123
+12
+
+newpass123
+1
+y
+1
+p001
+newpass123
+0
+```
+
+Expected Output:
+
+* Program logs in as player `p001`.
+* Choosing option `12` opens `===== Edit My Profile =====`.
+* The system accepts a new password and leaves the name unchanged.
+* Program displays `Profile updated successfully. Changed fields: password.`
+* After logout, the player can log in with the new password during the same program session.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-024
+
+Test ID: TC-024
+
+Function Tested: Admin cannot use player self-edit
+
+Input:
+
+```text
+1
+admin
+admin123
+12
+0
+```
+
+Expected Output:
+
+* Program logs in as admin.
+* Choosing option `12` does not open the player edit form.
+* Program displays `Edit My Profile is only for player users.`
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-025
+
+Test ID: TC-025
+
+Function Tested: Unlogged user cannot use player self-edit
+
+Input:
+
+```text
+12
+0
+```
+
+Expected Output:
+
+* Program does not open the player edit form.
+* Program displays `Please login as a player to edit your profile.`
+* Program returns to the main menu without crashing.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-026
+
+Test ID: TC-026
+
+Function Tested: Match history last N works
+
+Input:
+
+```text
+6
+1
+2
+p001
+0
+```
+
+Expected Output:
+
+* Program asks for match history type.
+* Program asks for last N matches.
+* Entering `2` displays only the two most recent available matches for player `p001`'s team.
+* Report includes `Requested Last N: 2` and `Displayed Matches: 2`.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-027
+
+Test ID: TC-027
+
+Function Tested: Match history invalid N is handled
+
+Input:
+
+```text
+6
+1
+0
+2
+p001
+0
+```
+
+Expected Output:
+
+* Program rejects `0` for last N.
+* Program displays `Please enter a number from 1 to 1000.`
+* Program accepts the next valid value `2`.
+* Program continues to display match history instead of crashing.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
+
+## TC-028
+
+Test ID: TC-028
+
+Function Tested: Match history hero pick rate is displayed
+
+Input:
+
+```text
+6
+2
+3
+t001
+0
+```
+
+Expected Output:
+
+* Program searches match history by team.
+* Program displays the three most recent available matches for team `t001`.
+* Report includes `Hero Pick Rate Summary`.
+* Report includes the formula `heroAppearancesInDisplayedMatches / displayedMatchCount * 100%`.
+
+Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+
+Result: [TO BE FILLED BY HUMAN]
+
+Bug Found: [TO BE FILLED BY HUMAN]
