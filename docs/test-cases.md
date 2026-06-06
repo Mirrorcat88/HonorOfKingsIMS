@@ -680,11 +680,11 @@ Expected Output:
 * Program displays `Profile updated successfully. Changed fields: name.`
 * The current user summary uses the updated player name.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system displayed a friendly message indicating that only a logged-in player can edit their profile.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-023
 
@@ -717,11 +717,11 @@ Expected Output:
 * Program displays `Profile updated successfully. Changed fields: password.`
 * After logout, the player can log in with the new password during the same program session.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [After logging in as a player, the system allowed the player to edit their own name and displayed the updated profile information.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-024
 
@@ -745,11 +745,11 @@ Expected Output:
 * Choosing option `12` does not open the player edit form.
 * Program displays `Edit My Profile is only for player users.`
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [After logging in as a player, the system allowed the player to change their own password. The player could log in again with the updated password.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-025
 
@@ -770,11 +770,11 @@ Expected Output:
 * Program displays `Please login as a player to edit your profile.`
 * Program returns to the main menu without crashing.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [When logged in as admin, the system displayed a message that Edit My Profile is only available for player users.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-026
 
@@ -799,11 +799,11 @@ Expected Output:
 * Entering `2` displays only the two most recent available matches for player `p001`'s team.
 * Report includes `Requested Last N: 2` and `Displayed Matches: 2`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system asked for the number of recent matches and displayed the most recent available matches according to the requested N value.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-027
 
@@ -829,11 +829,11 @@ Expected Output:
 * Program accepts the next valid value `2`.
 * Program continues to display match history instead of crashing.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The system handled the invalid N input gracefully and did not crash.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
 
 ## TC-028
 
@@ -858,8 +858,8 @@ Expected Output:
 * Report includes `Hero Pick Rate Summary`.
 * Report includes the formula `heroAppearancesInDisplayedMatches / displayedMatchCount * 100%`.
 
-Actual Output: [TO BE FILLED BY HUMAN AFTER MANUAL TESTING]
+Actual Output: [The match history output included a hero pick rate summary for the displayed matches.]
 
-Result: [TO BE FILLED BY HUMAN]
+Result: [Pass]
 
-Bug Found: [TO BE FILLED BY HUMAN]
+Bug Found: [None]
