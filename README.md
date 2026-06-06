@@ -11,12 +11,14 @@ The project was developed in stages with Git commits, AI prompt evidence, review
 From the project root, run the following commands in PowerShell:
 
 ```powershell
-Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName } > sources.txt
-javac -encoding UTF-8 -d out '@sources.txt'
+if (Test-Path out) { Remove-Item out -Recurse -Force }
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d out $sources
 java -cp out hok.Main
 ```
 
-PowerShell note: quote `'@sources.txt'` when passing the Java argfile to `javac`.
+Optional note: a `cmd /c` command using `@sources.txt` can work in simple folder paths, but it is path-sensitive and can fail when the project path contains spaces. The PowerShell commands above are the recommended version.
 
 ## Default Login Accounts
 
@@ -35,10 +37,11 @@ Other default player usernames follow the player IDs, such as `p002`, `p003`, an
 * Team overview by ID or name.
 * Hero details by hero name or ID.
 * Equipment statistics with a custom ranking formula.
-* Match history lookup by player or team.
+* Match history lookup by player or team with last-N filtering and hero pick rate summary.
 * Player leaderboard by win rate, level, match count, and custom score.
 * Equipment recommendation for a hero.
 * Equipment recommendation for a player based on owned heroes.
+* Player self-edit for limited personal information: name and password only.
 * Admin add, edit, delete, and list operations for players, heroes, equipment, teams, and match records.
 * Save data to CSV files in the `data` folder.
 * Load data from CSV files in the `data` folder.

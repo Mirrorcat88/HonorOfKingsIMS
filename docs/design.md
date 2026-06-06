@@ -267,6 +267,18 @@ Polymorphism evidence:
 * `currentUser` can be declared as `Person`.
 * The object can actually be a `Player` or an `Admin`.
 
+### PlayerProfileService
+
+`PlayerProfileService` handles limited self-editing for logged-in player users.
+
+Main responsibilities:
+
+* Allow only logged-in `Player` users to edit their own profile.
+* Allow changes only to the player's name and password.
+* Prevent players from editing ID, role, team, level, win count, match count, or owned heroes.
+* Reject admin and unauthenticated access with clear messages.
+* Refresh `GameDataManager` lookup indexes after a name change.
+
 ### SearchService
 
 `SearchService` handles display queries.
@@ -286,7 +298,8 @@ Main responsibilities:
 Main responsibilities:
 
 * Equipment statistics.
-* Match history by player or team.
+* Match history by player or team with last-N filtering.
+* Hero pick rate summary for the displayed match history.
 * Player leaderboard.
 
 Equipment ranking formula:
@@ -317,10 +330,19 @@ Tie handling:
 
 This keeps ranking behavior predictable and easy to explain.
 
+Match history enhancement:
+
+```text
+heroPickRate = heroAppearancesInDisplayedMatches / displayedMatchCount * 100%
+```
+
+The match history menu asks for the last N matches to display. If fewer than N matches exist for the selected player or team, all available matches are displayed. The hero pick rate summary uses only the displayed matches so the rate matches the visible report.
+
 Stage 7 implementation note:
 
 * Equipment statistics use the documented equipment score formula and display usage count, average rating, compatible hero count, and final score.
 * Match history can be searched by player or team. Player match history is based on the player's current team because `MatchRecord` stores team IDs rather than full player participation details.
+* Final compliance update: match history asks for last N, limits the displayed records, and prints a hero pick rate summary for the displayed matches.
 * Leaderboard output shows separate sections for win rate, level, match count, and custom score.
 * The custom score remains `playerScore = winRate * 0.5 + level * 0.3 + matchCount * 0.2`.
 
@@ -458,6 +480,7 @@ Planned menu:
 9. Admin Data Management
 10. Save Data
 11. Load Data
+12. Edit My Profile
 0. Exit
 ```
 
@@ -467,6 +490,7 @@ Rules for `Main`:
 * Use `InputHelper` for input.
 * Use services for actual features.
 * Check admin permission before admin data management.
+* Check player permission before limited profile editing.
 * Show friendly messages for invalid choices.
 
 ## 10. Relationships

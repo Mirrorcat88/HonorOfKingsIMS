@@ -401,8 +401,7 @@ Expected Output:
 * Report includes owned heroes, recommended equipment rows, and the recommendation formula.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system displayed recommended equipment for the selected player based on the player's owned heroes. The output included recommendation-related information and returned to the menu normally.
-]
+Actual Output: [The system displayed recommended equipment for the selected player based on the player's owned heroes. The output included recommendation-related information and returned to the menu normally.]
 
 Result: [Pass]
 
