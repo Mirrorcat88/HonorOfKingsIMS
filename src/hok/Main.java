@@ -175,12 +175,13 @@ public class Main {
         System.out.println("1. Search by player");
         System.out.println("2. Search by team");
         int choice = inputHelper.readInt("Choose match history type: ", 1, 2);
+        int lastN = inputHelper.readInt("Enter last N matches to display: ", 1, 1000);
         if (choice == 1) {
             String keyword = inputHelper.readString("Enter player ID or name: ");
-            System.out.println(rankingService.getMatchHistoryForPlayer(keyword));
+            System.out.println(rankingService.getMatchHistoryForPlayer(keyword, lastN));
         } else {
             String keyword = inputHelper.readString("Enter team ID or name: ");
-            System.out.println(rankingService.getMatchHistoryForTeam(keyword));
+            System.out.println(rankingService.getMatchHistoryForTeam(keyword, lastN));
         }
     }
 

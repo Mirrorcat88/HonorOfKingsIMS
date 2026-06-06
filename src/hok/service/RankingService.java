@@ -9,7 +9,9 @@ import hok.model.Team;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class RankingService {
     private GameDataManager dataManager;
@@ -46,7 +48,7 @@ public class RankingService {
         return report.toString();
     }
 
-    public String getMatchHistoryForPlayer(String playerIdOrName) {
+    public String getMatchHistoryForPlayer(String playerIdOrName, int lastN) {
         Player player = findPlayer(playerIdOrName);
         if (player == null) {
             return "Player not found: " + safe(playerIdOrName);
@@ -55,15 +57,15 @@ public class RankingService {
         if (team == null) {
             return "Player found, but team is missing: " + player.getTeamId();
         }
-        return buildMatchHistoryReport("Player: " + player.getName() + " | Team: " + team.getName(), team.getTeamId());
+        return buildMatchHistoryReport("Player: " + player.getName() + " | Team: " + team.getName(), team.getTeamId(), lastN);
     }
 
-    public String getMatchHistoryForTeam(String teamIdOrName) {
+    public String getMatchHistoryForTeam(String teamIdOrName, int lastN) {
         Team team = findTeam(teamIdOrName);
         if (team == null) {
             return "Team not found: " + safe(teamIdOrName);
         }
-        return buildMatchHistoryReport("Team: " + team.getName(), team.getTeamId());
+        return buildMatchHistoryReport("Team: " + team.getName(), team.getTeamId(), lastN);
     }
 
     public String getLeaderboardReport() {
@@ -96,7 +98,7 @@ public class RankingService {
         return report.toString();
     }
 
-    private String buildMatchHistoryReport(String title, String focusTeamId) {
+    private String buildMatchHistoryReport(String title, String focusTeamId, int lastN) {
         List<MatchRecord> records = new ArrayList<>();
         for (MatchRecord record : dataManager.getAllMatchRecords()) {
             if (record.involvesTeam(focusTeamId)) {
@@ -108,15 +110,20 @@ public class RankingService {
         StringBuilder report = new StringBuilder();
         report.append("===== Match History =====\n");
         report.append(title).append("\n");
+        report.append("Requested Last N: ").append(lastN).append("\n");
         if (records.isEmpty()) {
             report.append("No matches found.\n");
             return report.toString();
         }
 
+        List<MatchRecord> displayedRecords = records.subList(0, Math.min(lastN, records.size()));
+        report.append("Displayed Matches: ").append(displayedRecords.size())
+                .append(" of ").append(records.size()).append(" available\n");
+
         int wins = 0;
         int losses = 0;
         int draws = 0;
-        for (MatchRecord record : records) {
+        for (MatchRecord record : displayedRecords) {
             String focusResult = getFocusResult(record, focusTeamId);
             if ("WIN".equals(focusResult)) {
                 wins++;
@@ -128,7 +135,43 @@ public class RankingService {
             report.append(formatMatch(record, focusTeamId, focusResult)).append("\n");
         }
         report.append(String.format("Record: %dW-%dL-%dD\n", wins, losses, draws));
+        appendHeroPickRateSummary(report, displayedRecords);
         return report.toString();
+    }
+
+    private void appendHeroPickRateSummary(StringBuilder report, List<MatchRecord> displayedRecords) {
+        report.append("Hero Pick Rate Summary:\n");
+        if (displayedRecords.isEmpty()) {
+            report.append("- No displayed matches.\n");
+            return;
+        }
+
+        Map<String, Integer> heroCounts = new HashMap<>();
+        for (MatchRecord record : displayedRecords) {
+            for (String heroId : record.getHeroIds()) {
+                String cleanedHeroId = safe(heroId);
+                if (!cleanedHeroId.isEmpty()) {
+                    heroCounts.put(cleanedHeroId, heroCounts.getOrDefault(cleanedHeroId, 0) + 1);
+                }
+            }
+        }
+
+        List<String> heroIds = new ArrayList<>(heroCounts.keySet());
+        heroIds.sort((first, second) -> {
+            int byCount = Integer.compare(heroCounts.get(second), heroCounts.get(first));
+            if (byCount != 0) {
+                return byCount;
+            }
+            return getHeroName(first).compareToIgnoreCase(getHeroName(second));
+        });
+
+        for (String heroId : heroIds) {
+            int appearances = heroCounts.get(heroId);
+            double pickRate = appearances * 100.0 / displayedRecords.size();
+            report.append(String.format("- %s: %d appearance(s), %.2f%%\n",
+                    getHeroName(heroId), appearances, pickRate));
+        }
+        report.append("Hero pick rate formula: heroAppearancesInDisplayedMatches / displayedMatchCount * 100%\n");
     }
 
     private String formatMatch(MatchRecord record, String focusTeamId, String focusResult) {
@@ -225,10 +268,14 @@ public class RankingService {
     private String getHeroNames(List<String> heroIds) {
         List<String> names = new ArrayList<>();
         for (String heroId : heroIds) {
-            Hero hero = dataManager.findHeroById(heroId);
-            names.add(hero == null ? heroId : hero.getName());
+            names.add(getHeroName(heroId));
         }
         return names.isEmpty() ? "None" : String.join(", ", names);
+    }
+
+    private String getHeroName(String heroId) {
+        Hero hero = dataManager.findHeroById(heroId);
+        return hero == null ? safe(heroId) : hero.getName();
     }
 
     private String getPlayerName(String playerId) {
