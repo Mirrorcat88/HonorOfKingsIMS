@@ -1434,3 +1434,81 @@ Rejected:
 * Git history rewriting, reset, force push, and fake human actions were rejected for safety.
 
 Final acceptance is pending human review. Manual actual outputs for the newly added final compliance tests are pending human testing.
+
+## Prompt 19 - Post-Audit Requirement Fixes Without Commit
+
+Time: 2026-06-07 18:01:34 +08:00
+Tool/Model: Codex / GPT-5
+Agent Role: Fix Agent, Implementation Agent, Testing/Reviewer Agent, Documentation Agent
+Related Commit: NOT COMMITTED
+
+### My Prompt
+
+Regarding the "must be revised" and "suggested revisions" you mentioned earlier, please revise both. After you've finished, tell me what changes you've made, list them out, but don't commit or push; just modify the project. For TC11, please test it for me and write down the accurate results. TC22-25 are all fine; I just messed them up myself. Please correct this misalignment. Change the reflection section to 10 headings, ensuring they correspond perfectly with requirement.pdf 6.4. I will write my own reflections.
+
+### AI Response Summary
+
+* Implemented admin-only save/load access checks.
+* Added top-X input for the leaderboard.
+* Added recommended equipment output to hero details.
+* Added participant player IDs to match records, data initialization, CSV persistence, and player match-history filtering.
+* Updated `matches.csv` with participant player IDs.
+* Corrected `docs/test-cases.md` for TC-011, TC-012, TC-018, TC-019, TC-020, and TC-022 to TC-025.
+* Actually ran TC-011 with the corrected input and recorded the real observed result.
+* Replaced `ai/reflection.md` with the 10 required section 6.4 headings and human-writing placeholders.
+* Updated README, design, UML, and architecture evidence documents to match the new implementation.
+* Compiled the project and smoke-tested hero details, leaderboard, save/load permissions, admin save/load, and match history.
+
+### My Decision
+
+Accepted:
+
+* Requirement-focused code and documentation fixes were applied directly to the working tree.
+* No commit or push was created.
+
+Modified:
+
+* Testing wording was updated honestly so final corrected fields are described as based on real program runs rather than fabricated output.
+* `ai/reflection.md` now intentionally contains placeholders because the human said they will write the reflection themselves.
+
+Rejected:
+
+* No GUI work was added.
+* No Git commit, push, reset, or history rewrite was performed.
+
+## Prompt 20 - Final Human Review Evidence Update
+
+Time: 2026-06-07 19:42:08 +08:00
+Tool/Model: Codex / GPT-5
+Agent Role: Documentation Agent
+Related Commit: d1357c4
+
+### My Prompt
+
+The human stated that they manually reviewed and edited the final submission files. Human-edited work included reviewing and correcting `docs/test-cases.md`, manually filling or checking actual test outputs where required, writing and revising `ai/reflection.md` with their own reflection, reviewing or correcting UML/design-related documents, and checking final requirement compliance before submission. The human requested a final pre-push workflow, with no reflection rewrite, no manual test rewrite, no fabricated human actions, no Java source changes unless explicitly requested, no Git history rewrite, no reset, no force push, no GitHub push yet, and English-only new text.
+
+### AI Response Summary
+
+* Inspected `git status`, `git diff --stat`, and `git diff --name-only`.
+* Reported modified files and confirmed no untracked suspicious temporary files were present.
+* Kept source/data requirement fixes out of the human-labeled commit and committed them separately as `c72d17e` with an AI implementation prefix.
+* Committed the human-reviewed documentation and reflection updates as `d1357c4` with the requested `[Human] complete final manual review and reflection updates` message.
+* Preserved the human reflection and manual test results without rewriting them.
+* Updated AI evidence to record the final human review statement and link the human review commit.
+
+### My Decision
+
+Accepted:
+
+* The final human review and reflection work is linked to commit `d1357c4`.
+* The AI evidence update records only the human actions explicitly stated by the human.
+
+Modified:
+
+* Source/data requirement fixes were committed separately with an AI implementation prefix to avoid falsely labeling AI implementation work as human-authored.
+
+Rejected:
+
+* Did not push to GitHub.
+* Did not rewrite reflection or manual test results.
+* Did not fabricate additional human actions.

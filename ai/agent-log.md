@@ -738,3 +738,86 @@ Related commits:
 * 0ff997b
 * deeb2b6
 
+## Fix Agent / Implementation Agent / Testing-Reviewer Agent / Documentation Agent
+
+Stage:
+Post-audit requirement fixes without commit
+
+Main contribution:
+
+* Implemented admin-only protection for save and load menu options.
+* Added top-X input and limiting behavior for leaderboard output.
+* Added recommended equipment output inside hero details.
+* Added participant player IDs to `MatchRecord`, default data, CSV persistence, admin match input, and player match-history filtering.
+* Corrected test documentation for the updated match-history, leaderboard, save/load, invalid-menu, and player self-edit cases.
+* Actually ran the corrected TC-011 input and recorded the observed output summary.
+* Replaced `ai/reflection.md` with the 10 required reflection headings from requirement.pdf section 6.4 and left placeholders for the human to complete.
+* Updated README, design, UML, and architecture evidence documents to match the implemented behavior.
+* Compiled successfully and smoke-tested hero details, leaderboard, save/load permissions, admin save/load, and match history.
+
+Files involved:
+
+* src/hok/Main.java
+* src/hok/model/MatchRecord.java
+* src/hok/service/RankingService.java
+* src/hok/service/SearchService.java
+* src/hok/storage/FileStorageService.java
+* src/hok/util/AdminMenuHandler.java
+* src/hok/util/DataInitializer.java
+* data/matches.csv
+* README.md
+* docs/design.md
+* docs/uml.md
+* docs/test-cases.md
+* docs/architecture-requirement-map.md
+* docs/architecture-risk-review.md
+* docs/service-separation-review.md
+* ai/prompts.md
+* ai/reflection.md
+* ai/agent-log.md
+
+Status:
+
+* Completed in the working tree only. No commit or push was created.
+* `ai/reflection.md` still requires the human to replace all placeholders before final submission.
+
+Related commits:
+
+* NOT COMMITTED
+
+## Documentation Agent
+
+Stage:
+Final human review evidence update before push
+
+Main contribution:
+
+* Recorded the human's final review statement in the AI evidence.
+* Linked the final human review commit `d1357c4`.
+* Recorded that the human reviewed and corrected final test cases where required.
+* Recorded that the human manually filled or checked actual test outputs where required.
+* Recorded that the human wrote and revised `ai/reflection.md` with their own reflection.
+* Recorded that the human reviewed or corrected UML/design-related documents where applicable.
+* Recorded that the human completed a final requirement compliance check before GitHub push.
+* Preserved the human reflection and manual test results without rewriting them.
+* Kept the source/data requirement fixes in a separate AI implementation commit so the human-labeled commit does not claim AI implementation work as human-authored.
+
+Files involved:
+
+* ai/prompts.md
+* ai/agent-log.md
+
+Human decision:
+
+* Human explicitly stated that they manually reviewed and edited the final submission files.
+* Human explicitly instructed not to push to GitHub yet.
+
+Status:
+
+* Completed. Awaiting final Git history refresh and pre-push checks.
+
+Related commits:
+
+* c72d17e - `[AI-Implementation] complete final requirement fixes`
+* d1357c4 - `[Human] complete final manual review and reflection updates`
+
