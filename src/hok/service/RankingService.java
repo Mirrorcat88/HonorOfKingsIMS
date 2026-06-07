@@ -57,7 +57,8 @@ public class RankingService {
         if (team == null) {
             return "Player found, but team is missing: " + player.getTeamId();
         }
-        return buildMatchHistoryReport("Player: " + player.getName() + " | Team: " + team.getName(), team.getTeamId(), lastN);
+        return buildMatchHistoryReport("Player: " + player.getName() + " | Team: " + team.getName(),
+                team.getTeamId(), player.getId(), lastN);
     }
 
     public String getMatchHistoryForTeam(String teamIdOrName, int lastN) {
@@ -65,23 +66,29 @@ public class RankingService {
         if (team == null) {
             return "Team not found: " + safe(teamIdOrName);
         }
-        return buildMatchHistoryReport("Team: " + team.getName(), team.getTeamId(), lastN);
+        return buildMatchHistoryReport("Team: " + team.getName(), team.getTeamId(), null, lastN);
     }
 
     public String getLeaderboardReport() {
+        return getLeaderboardReport(dataManager.getAllPlayers().size());
+    }
+
+    public String getLeaderboardReport(int topX) {
+        int limit = Math.max(1, Math.min(topX, dataManager.getAllPlayers().size()));
         StringBuilder report = new StringBuilder();
         report.append("===== Leaderboard =====\n");
+        report.append("Top X: ").append(limit).append("\n");
         appendPlayerSection(report, "Top Players By Win Rate", Comparator
                 .comparingDouble(Player::getWinRate).reversed()
                 .thenComparing(Comparator.comparingInt(Player::getLevel).reversed())
-                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER));
+                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER), limit);
         appendPlayerSection(report, "Top Players By Level", Comparator
                 .comparingInt(Player::getLevel).reversed()
-                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER));
+                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER), limit);
         appendPlayerSection(report, "Top Players By Match Count", Comparator
                 .comparingInt(Player::getMatchCount).reversed()
                 .thenComparing(Comparator.comparingInt(Player::getLevel).reversed())
-                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER));
+                .thenComparing(Player::getName, String.CASE_INSENSITIVE_ORDER), limit);
         appendPlayerSection(report, "Top Players By Custom Score", (first, second) -> {
             int byScore = Double.compare(calculatePlayerScore(second), calculatePlayerScore(first));
             if (byScore != 0) {
@@ -92,16 +99,19 @@ public class RankingService {
                 return byLevel;
             }
             return first.getName().compareToIgnoreCase(second.getName());
-        });
+        }, limit);
         report.append("Custom score: winRate * 0.5 + level * 0.3 + matchCount * 0.2\n");
         report.append("Tie handling: main score, then level descending, then name ascending.\n");
         return report.toString();
     }
 
-    private String buildMatchHistoryReport(String title, String focusTeamId, int lastN) {
+    private String buildMatchHistoryReport(String title, String focusTeamId, String focusPlayerId, int lastN) {
         List<MatchRecord> records = new ArrayList<>();
         for (MatchRecord record : dataManager.getAllMatchRecords()) {
-            if (record.involvesTeam(focusTeamId)) {
+            boolean matchesFocus = focusPlayerId == null
+                    ? record.involvesTeam(focusTeamId)
+                    : record.involvesPlayer(focusPlayerId);
+            if (matchesFocus) {
                 records.add(record);
             }
         }
@@ -186,19 +196,21 @@ public class RankingService {
         }
 
         return String.format(
-                "%s | %s vs %s | Result: %s | Winner: %s | Focus: %s | Heroes: %s | MVP: %s",
+                "%s | %s vs %s | Opponent: %s | Result: %s | Winner: %s | Focus: %s | Heroes: %s | Participants: %s | MVP: %s",
                 record.getDate(),
                 teamAName,
                 teamBName,
+                getOpponentName(record, focusTeamId),
                 record.getResult().getDisplayName(),
                 winner,
                 focusResult,
                 getHeroNames(record.getHeroIds()),
+                getPlayerNames(record.getPlayerIds()),
                 getPlayerName(record.getMvpPlayerId())
         );
     }
 
-    private void appendPlayerSection(StringBuilder report, String title, Comparator<Player> comparator) {
+    private void appendPlayerSection(StringBuilder report, String title, Comparator<Player> comparator, int limit) {
         List<Player> players = dataManager.getAllPlayers();
         players.sort(comparator);
         report.append("\n").append(title).append("\n");
@@ -206,7 +218,8 @@ public class RankingService {
                 "No", "Player", "Level", "Matches", "WinRate", "Score"));
 
         int rank = 1;
-        for (Player player : players) {
+        for (int i = 0; i < Math.min(limit, players.size()); i++) {
+            Player player = players.get(i);
             report.append(String.format("%-3d %-14s %-7d %-8d %-8s %-8.2f\n",
                     rank,
                     player.getName(),
@@ -271,6 +284,33 @@ public class RankingService {
             names.add(getHeroName(heroId));
         }
         return names.isEmpty() ? "None" : String.join(", ", names);
+    }
+
+    private String getPlayerNames(List<String> playerIds) {
+        List<String> names = new ArrayList<>();
+        for (String playerId : playerIds) {
+            String name = getPlayerName(playerId);
+            if (!name.isEmpty()) {
+                names.add(name);
+            }
+        }
+        return names.isEmpty() ? "None" : String.join(", ", names);
+    }
+
+    private String getOpponentName(MatchRecord record, String focusTeamId) {
+        if (focusTeamId == null || focusTeamId.trim().isEmpty()) {
+            return "Unknown";
+        }
+        String opponentTeamId;
+        if (focusTeamId.equalsIgnoreCase(record.getTeamAId())) {
+            opponentTeamId = record.getTeamBId();
+        } else if (focusTeamId.equalsIgnoreCase(record.getTeamBId())) {
+            opponentTeamId = record.getTeamAId();
+        } else {
+            return "Unknown";
+        }
+        Team opponent = dataManager.findTeamById(opponentTeamId);
+        return opponent == null ? opponentTeamId : opponent.getName();
     }
 
     private String getHeroName(String heroId) {

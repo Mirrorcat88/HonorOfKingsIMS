@@ -260,9 +260,10 @@ public class AdminMenuHandler {
         String winningTeamId = inputHelper.readString("Winning team ID: ");
         MatchResult result = readMatchResult();
         List<String> heroIds = readIdList("Hero IDs separated by | or comma: ");
+        List<String> playerIds = readIdList("Participant player IDs separated by | or comma: ");
         String mvpPlayerId = inputHelper.readString("MVP player ID: ");
         String notes = inputHelper.readString("Notes: ");
-        return new MatchRecord(matchId, date, teamAId, teamBId, winningTeamId, result, heroIds, mvpPlayerId, notes);
+        return new MatchRecord(matchId, date, teamAId, teamBId, winningTeamId, result, heroIds, playerIds, mvpPlayerId, notes);
     }
 
     private HeroType readHeroType() {

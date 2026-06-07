@@ -98,15 +98,35 @@ public class DataInitializer {
     }
 
     private static void createMatchRecords(GameDataManager dataManager) {
-        dataManager.addMatchRecord(new MatchRecord("m001", "2026-03-01", "t001", "t002", "t001", MatchResult.TEAM_A_WIN, Arrays.asList("h008", "h002", "h013", "h010", "h006"), "p001", "Wolves won through strong side lane pressure"));
-        dataManager.addMatchRecord(new MatchRecord("m002", "2026-03-04", "t002", "t003", "t003", MatchResult.TEAM_B_WIN, Arrays.asList("h003", "h004", "h014", "h011", "h015"), "p011", "eStar Pro controlled jungle tempo"));
-        dataManager.addMatchRecord(new MatchRecord("m003", "2026-03-08", "t001", "t003", "t003", MatchResult.TEAM_B_WIN, Arrays.asList("h007", "h001", "h010", "h005", "h013"), "p012", "Mid lane burst damage decided late fights"));
-        dataManager.addMatchRecord(new MatchRecord("m004", "2026-03-12", "t003", "t002", "t002", MatchResult.TEAM_B_WIN, Arrays.asList("h012", "h006", "h015", "h003", "h008"), "p006", "AG Super Play carried through marksman scaling"));
-        dataManager.addMatchRecord(new MatchRecord("m005", "2026-03-16", "t002", "t001", "t001", MatchResult.TEAM_B_WIN, Arrays.asList("h002", "h004", "h014", "h009", "h011"), "p005", "Wolves reversed after objective steal"));
-        dataManager.addMatchRecord(new MatchRecord("m006", "2026-03-20", "t003", "t001", "t003", MatchResult.TEAM_A_WIN, Arrays.asList("h001", "h006", "h013", "h010", "h015"), "p011", "eStar Pro won early jungle battles"));
-        dataManager.addMatchRecord(new MatchRecord("m007", "2026-03-24", "t001", "t002", "t002", MatchResult.TEAM_B_WIN, Arrays.asList("h008", "h003", "h015", "h012", "h004"), "p007", "AG Super Play used mage control well"));
-        dataManager.addMatchRecord(new MatchRecord("m008", "2026-03-28", "t002", "t003", "t002", MatchResult.TEAM_A_WIN, Arrays.asList("h001", "h005", "h014", "h011", "h013"), "p009", "Jungle pressure created early lead"));
-        dataManager.addMatchRecord(new MatchRecord("m009", "2026-04-01", "t001", "t003", "t001", MatchResult.TEAM_A_WIN, Arrays.asList("h009", "h002", "h013", "h010", "h006"), "p001", "Top lane split push opened the map"));
-        dataManager.addMatchRecord(new MatchRecord("m010", "2026-04-05", "t003", "t002", "t003", MatchResult.TEAM_A_WIN, Arrays.asList("h012", "h004", "h015", "h003", "h014"), "p014", "Support vision helped secure final fight"));
+        dataManager.addMatchRecord(new MatchRecord("m001", "2026-03-01", "t001", "t002", "t001", MatchResult.TEAM_A_WIN, Arrays.asList("h008", "h002", "h013", "h010", "h006"), participantsForTeams("t001", "t002"), "p001", "Wolves won through strong side lane pressure"));
+        dataManager.addMatchRecord(new MatchRecord("m002", "2026-03-04", "t002", "t003", "t003", MatchResult.TEAM_B_WIN, Arrays.asList("h003", "h004", "h014", "h011", "h015"), participantsForTeams("t002", "t003"), "p011", "eStar Pro controlled jungle tempo"));
+        dataManager.addMatchRecord(new MatchRecord("m003", "2026-03-08", "t001", "t003", "t003", MatchResult.TEAM_B_WIN, Arrays.asList("h007", "h001", "h010", "h005", "h013"), participantsForTeams("t001", "t003"), "p012", "Mid lane burst damage decided late fights"));
+        dataManager.addMatchRecord(new MatchRecord("m004", "2026-03-12", "t003", "t002", "t002", MatchResult.TEAM_B_WIN, Arrays.asList("h012", "h006", "h015", "h003", "h008"), participantsForTeams("t003", "t002"), "p006", "AG Super Play carried through marksman scaling"));
+        dataManager.addMatchRecord(new MatchRecord("m005", "2026-03-16", "t002", "t001", "t001", MatchResult.TEAM_B_WIN, Arrays.asList("h002", "h004", "h014", "h009", "h011"), participantsForTeams("t002", "t001"), "p005", "Wolves reversed after objective steal"));
+        dataManager.addMatchRecord(new MatchRecord("m006", "2026-03-20", "t003", "t001", "t003", MatchResult.TEAM_A_WIN, Arrays.asList("h001", "h006", "h013", "h010", "h015"), participantsForTeams("t003", "t001"), "p011", "eStar Pro won early jungle battles"));
+        dataManager.addMatchRecord(new MatchRecord("m007", "2026-03-24", "t001", "t002", "t002", MatchResult.TEAM_B_WIN, Arrays.asList("h008", "h003", "h015", "h012", "h004"), participantsForTeams("t001", "t002"), "p007", "AG Super Play used mage control well"));
+        dataManager.addMatchRecord(new MatchRecord("m008", "2026-03-28", "t002", "t003", "t002", MatchResult.TEAM_A_WIN, Arrays.asList("h001", "h005", "h014", "h011", "h013"), participantsForTeams("t002", "t003"), "p009", "Jungle pressure created early lead"));
+        dataManager.addMatchRecord(new MatchRecord("m009", "2026-04-01", "t001", "t003", "t001", MatchResult.TEAM_A_WIN, Arrays.asList("h009", "h002", "h013", "h010", "h006"), participantsForTeams("t001", "t003"), "p001", "Top lane split push opened the map"));
+        dataManager.addMatchRecord(new MatchRecord("m010", "2026-04-05", "t003", "t002", "t003", MatchResult.TEAM_A_WIN, Arrays.asList("h012", "h004", "h015", "h003", "h014"), participantsForTeams("t003", "t002"), "p014", "Support vision helped secure final fight"));
+    }
+
+    private static java.util.List<String> participantsForTeams(String teamAId, String teamBId) {
+        java.util.List<String> participants = new java.util.ArrayList<>();
+        participants.addAll(playersForTeam(teamAId));
+        participants.addAll(playersForTeam(teamBId));
+        return participants;
+    }
+
+    private static java.util.List<String> playersForTeam(String teamId) {
+        if ("t001".equals(teamId)) {
+            return Arrays.asList("p001", "p002", "p003", "p004", "p005");
+        }
+        if ("t002".equals(teamId)) {
+            return Arrays.asList("p006", "p007", "p008", "p009", "p010");
+        }
+        if ("t003".equals(teamId)) {
+            return Arrays.asList("p011", "p012", "p013", "p014", "p015");
+        }
+        return Arrays.asList();
     }
 }

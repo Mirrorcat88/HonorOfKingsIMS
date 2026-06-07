@@ -14,11 +14,18 @@ public class MatchRecord implements Reportable {
     private String winningTeamId;
     private MatchResult result;
     private List<String> heroIds;
+    private List<String> playerIds;
     private String mvpPlayerId;
     private String notes;
 
     public MatchRecord(String matchId, String date, String teamAId, String teamBId, String winningTeamId,
                        MatchResult result, List<String> heroIds, String mvpPlayerId, String notes) {
+        this(matchId, date, teamAId, teamBId, winningTeamId, result, heroIds, new ArrayList<>(), mvpPlayerId, notes);
+    }
+
+    public MatchRecord(String matchId, String date, String teamAId, String teamBId, String winningTeamId,
+                       MatchResult result, List<String> heroIds, List<String> playerIds,
+                       String mvpPlayerId, String notes) {
         this.matchId = matchId;
         this.date = date;
         this.teamAId = teamAId;
@@ -27,6 +34,8 @@ public class MatchRecord implements Reportable {
         this.result = result;
         this.heroIds = new ArrayList<>();
         setHeroIds(heroIds);
+        this.playerIds = new ArrayList<>();
+        setPlayerIds(playerIds);
         this.mvpPlayerId = mvpPlayerId;
         this.notes = notes;
     }
@@ -93,6 +102,20 @@ public class MatchRecord implements Reportable {
         }
     }
 
+    public List<String> getPlayerIds() {
+        return new ArrayList<>(playerIds);
+    }
+
+    public void setPlayerIds(List<String> playerIds) {
+        this.playerIds.clear();
+        if (playerIds == null) {
+            return;
+        }
+        for (String playerId : playerIds) {
+            addPlayer(playerId);
+        }
+    }
+
     public String getMvpPlayerId() {
         return mvpPlayerId;
     }
@@ -119,6 +142,16 @@ public class MatchRecord implements Reportable {
         }
     }
 
+    public void addPlayer(String playerId) {
+        if (playerId == null) {
+            return;
+        }
+        String cleanedPlayerId = playerId.trim();
+        if (!cleanedPlayerId.isEmpty() && !playerIds.contains(cleanedPlayerId)) {
+            playerIds.add(cleanedPlayerId);
+        }
+    }
+
     public boolean involvesTeam(String teamId) {
         if (teamId == null) {
             return false;
@@ -138,15 +171,16 @@ public class MatchRecord implements Reportable {
         if (playerId == null) {
             return false;
         }
-        return playerId.trim().equals(mvpPlayerId);
+        String cleanedPlayerId = playerId.trim();
+        return playerIds.contains(cleanedPlayerId) || cleanedPlayerId.equals(mvpPlayerId);
     }
 
     @Override
     public String getReport() {
         return String.format(
-                "Match[id=%s, date=%s, teams=%s vs %s, winner=%s, result=%s, heroes=%s, mvp=%s, notes=%s]",
+                "Match[id=%s, date=%s, teams=%s vs %s, winner=%s, result=%s, heroes=%s, players=%s, mvp=%s, notes=%s]",
                 matchId, date, teamAId, teamBId, winningTeamId, result.getDisplayName(),
-                String.join("|", heroIds), mvpPlayerId, notes
+                String.join("|", heroIds), String.join("|", playerIds), mvpPlayerId, notes
         );
     }
 }

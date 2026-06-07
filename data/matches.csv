@@ -1,11 +1,11 @@
-matchId,date,teamAId,teamBId,winningTeamId,result,heroIds,mvpPlayerId,notes
-m001,2026-03-01,t001,t002,t001,TEAM_A_WIN,h008|h002|h013|h010|h006,p001,Wolves won through strong side lane pressure
-m002,2026-03-04,t002,t003,t003,TEAM_B_WIN,h003|h004|h014|h011|h015,p011,eStar Pro controlled jungle tempo
-m003,2026-03-08,t001,t003,t003,TEAM_B_WIN,h007|h001|h010|h005|h013,p012,Mid lane burst damage decided late fights
-m004,2026-03-12,t003,t002,t002,TEAM_B_WIN,h012|h006|h015|h003|h008,p006,AG Super Play carried through marksman scaling
-m005,2026-03-16,t002,t001,t001,TEAM_B_WIN,h002|h004|h014|h009|h011,p005,Wolves reversed after objective steal
-m006,2026-03-20,t003,t001,t003,TEAM_A_WIN,h001|h006|h013|h010|h015,p011,eStar Pro won early jungle battles
-m007,2026-03-24,t001,t002,t002,TEAM_B_WIN,h008|h003|h015|h012|h004,p007,AG Super Play used mage control well
-m008,2026-03-28,t002,t003,t002,TEAM_A_WIN,h001|h005|h014|h011|h013,p009,Jungle pressure created early lead
-m009,2026-04-01,t001,t003,t001,TEAM_A_WIN,h009|h002|h013|h010|h006,p001,Top lane split push opened the map
-m010,2026-04-05,t003,t002,t003,TEAM_A_WIN,h012|h004|h015|h003|h014,p014,Support vision helped secure final fight
+matchId,date,teamAId,teamBId,winningTeamId,result,heroIds,playerIds,mvpPlayerId,notes
+m001,2026-03-01,t001,t002,t001,TEAM_A_WIN,h008|h002|h013|h010|h006,p001|p002|p003|p004|p005|p006|p007|p008|p009|p010,p001,Wolves won through strong side lane pressure
+m002,2026-03-04,t002,t003,t003,TEAM_B_WIN,h003|h004|h014|h011|h015,p006|p007|p008|p009|p010|p011|p012|p013|p014|p015,p011,eStar Pro controlled jungle tempo
+m003,2026-03-08,t001,t003,t003,TEAM_B_WIN,h007|h001|h010|h005|h013,p001|p002|p003|p004|p005|p011|p012|p013|p014|p015,p012,Mid lane burst damage decided late fights
+m004,2026-03-12,t003,t002,t002,TEAM_B_WIN,h012|h006|h015|h003|h008,p011|p012|p013|p014|p015|p006|p007|p008|p009|p010,p006,AG Super Play carried through marksman scaling
+m005,2026-03-16,t002,t001,t001,TEAM_B_WIN,h002|h004|h014|h009|h011,p006|p007|p008|p009|p010|p001|p002|p003|p004|p005,p005,Wolves reversed after objective steal
+m006,2026-03-20,t003,t001,t003,TEAM_A_WIN,h001|h006|h013|h010|h015,p011|p012|p013|p014|p015|p001|p002|p003|p004|p005,p011,eStar Pro won early jungle battles
+m007,2026-03-24,t001,t002,t002,TEAM_B_WIN,h008|h003|h015|h012|h004,p001|p002|p003|p004|p005|p006|p007|p008|p009|p010,p007,AG Super Play used mage control well
+m008,2026-03-28,t002,t003,t002,TEAM_A_WIN,h001|h005|h014|h011|h013,p006|p007|p008|p009|p010|p011|p012|p013|p014|p015,p009,Jungle pressure created early lead
+m009,2026-04-01,t001,t003,t001,TEAM_A_WIN,h009|h002|h013|h010|h006,p001|p002|p003|p004|p005|p011|p012|p013|p014|p015,p001,Top lane split push opened the map
+m010,2026-04-05,t003,t002,t003,TEAM_A_WIN,h012|h004|h015|h003|h014,p011|p012|p013|p014|p015|p006|p007|p008|p009|p010,p014,Support vision helped secure final fight

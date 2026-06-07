@@ -121,6 +121,7 @@ public class SearchService {
         report.append("Defense: ").append(hero.getDefense()).append("\n");
         report.append("Health: ").append(hero.getHealth()).append("\n");
         report.append("Compatible Equipment: ").append(getEquipmentNames(hero.getCompatibleEquipmentIds())).append("\n");
+        appendRecommendedEquipment(report, hero);
         report.append("Players Who Own This Hero:\n");
 
         List<Player> owners = new ArrayList<>();
@@ -142,6 +143,29 @@ public class SearchService {
             }
         }
         return report.toString();
+    }
+
+    private void appendRecommendedEquipment(StringBuilder report, Hero hero) {
+        List<EquipmentScore> recommendations = new ArrayList<>();
+        int maxUsage = getMaxEquipmentUsage();
+        for (Equipment item : dataManager.getAllEquipment()) {
+            double compatibilityScore = hero.isCompatibleWith(item.getEquipmentId()) ? 1.0 : 0.0;
+            double normalizedRating = item.getAverageRating() / 5.0;
+            double normalizedUsage = maxUsage == 0 ? 0.0 : item.getUsageCount() * 1.0 / maxUsage;
+            double score = compatibilityScore * 0.5 + normalizedRating * 0.3 + normalizedUsage * 0.2;
+            recommendations.add(new EquipmentScore(item, score));
+        }
+        recommendations.sort(Comparator.comparingDouble(EquipmentScore::getScore).reversed());
+
+        report.append("Recommended Equipment:\n");
+        int limit = Math.min(5, recommendations.size());
+        for (int i = 0; i < limit; i++) {
+            EquipmentScore recommendation = recommendations.get(i);
+            Equipment item = recommendation.getEquipment();
+            report.append(String.format("- %s (Score %.3f, Type %s)\n",
+                    item.getName(), recommendation.getScore(), item.getEquipmentType().getDisplayName()));
+        }
+        report.append("Recommendation Formula: compatibilityScore * 0.5 + normalizedRating * 0.3 + normalizedUsage * 0.2\n");
     }
 
     private Player findPlayer(String keyword) {
@@ -206,7 +230,35 @@ public class SearchService {
         return String.join(", ", names);
     }
 
+    private int getMaxEquipmentUsage() {
+        int maxUsage = 0;
+        for (Equipment item : dataManager.getAllEquipment()) {
+            if (item.getUsageCount() > maxUsage) {
+                maxUsage = item.getUsageCount();
+            }
+        }
+        return maxUsage;
+    }
+
     private String safe(String value) {
         return value == null ? "" : value.trim();
+    }
+
+    private static class EquipmentScore {
+        private Equipment equipment;
+        private double score;
+
+        EquipmentScore(Equipment equipment, double score) {
+            this.equipment = equipment;
+            this.score = score;
+        }
+
+        Equipment getEquipment() {
+            return equipment;
+        }
+
+        double getScore() {
+            return score;
+        }
     }
 }

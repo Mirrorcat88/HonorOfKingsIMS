@@ -201,7 +201,7 @@ public class FileStorageService {
 
     private void saveMatches(List<MatchRecord> matches) throws IOException {
         try (BufferedWriter writer = writer("matches.csv")) {
-            writer.write("matchId,date,teamAId,teamBId,winningTeamId,result,heroIds,mvpPlayerId,notes");
+            writer.write("matchId,date,teamAId,teamBId,winningTeamId,result,heroIds,playerIds,mvpPlayerId,notes");
             writer.newLine();
             for (MatchRecord record : matches) {
                 writer.write(String.join(",",
@@ -212,6 +212,7 @@ public class FileStorageService {
                         clean(record.getWinningTeamId()),
                         record.getResult().name(),
                         joinIds(record.getHeroIds()),
+                        joinIds(record.getPlayerIds()),
                         clean(record.getMvpPlayerId()),
                         clean(record.getNotes())));
                 writer.newLine();
@@ -319,8 +320,13 @@ public class FileStorageService {
                     skippedRows++;
                     continue;
                 }
-                matches.add(new MatchRecord(parts[0], parts[1], parts[2], parts[3], parts[4],
-                        MatchResult.valueOf(parts[5]), splitIds(parts[6]), parts[7], parts[8]));
+                if (parts.length >= 10) {
+                    matches.add(new MatchRecord(parts[0], parts[1], parts[2], parts[3], parts[4],
+                            MatchResult.valueOf(parts[5]), splitIds(parts[6]), splitIds(parts[7]), parts[8], parts[9]));
+                } else {
+                    matches.add(new MatchRecord(parts[0], parts[1], parts[2], parts[3], parts[4],
+                            MatchResult.valueOf(parts[5]), splitIds(parts[6]), parts[7], parts[8]));
+                }
             } catch (RuntimeException e) {
                 skippedRows++;
             }

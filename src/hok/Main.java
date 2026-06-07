@@ -94,7 +94,7 @@ public class Main {
                 handleMatchHistory();
                 break;
             case 7:
-                System.out.println(rankingService.getLeaderboardReport());
+                handleLeaderboard();
                 break;
             case 8:
                 handleRecommendation();
@@ -103,14 +103,10 @@ public class Main {
                 handleAdminDataManagement();
                 break;
             case 10:
-                storageService.saveAll(dataManager);
-                System.out.println(storageService.getLastMessage());
+                handleSaveData();
                 break;
             case 11:
-                storageService.loadAll(dataManager);
-                authService.logout();
-                System.out.println(storageService.getLastMessage());
-                System.out.println("Current user logged out after loading data.");
+                handleLoadData();
                 break;
             case 12:
                 handleEditMyProfile();
@@ -185,6 +181,11 @@ public class Main {
         }
     }
 
+    private void handleLeaderboard() {
+        int topX = inputHelper.readInt("Enter top X players to display: ", 1, 1000);
+        System.out.println(rankingService.getLeaderboardReport(topX));
+    }
+
     private void handleRecommendation() {
         System.out.println("1. Recommend equipment for hero");
         System.out.println("2. Recommend equipment for player");
@@ -209,5 +210,25 @@ public class Main {
         String newName = inputHelper.readString("New name (leave blank to keep current): ");
         String newPassword = inputHelper.readString("New password (leave blank to keep current): ");
         System.out.println(playerProfileService.updateCurrentPlayerProfile(newName, newPassword));
+    }
+
+    private void handleSaveData() {
+        if (!authService.isAdmin()) {
+            System.out.println("Access denied. Please login as an admin to save data.");
+            return;
+        }
+        storageService.saveAll(dataManager);
+        System.out.println(storageService.getLastMessage());
+    }
+
+    private void handleLoadData() {
+        if (!authService.isAdmin()) {
+            System.out.println("Access denied. Please login as an admin to load data.");
+            return;
+        }
+        storageService.loadAll(dataManager);
+        authService.logout();
+        System.out.println(storageService.getLastMessage());
+        System.out.println("Current user logged out after loading data.");
     }
 }
