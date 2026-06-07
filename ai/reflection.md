@@ -2,8 +2,6 @@
 
 This file follows the 10 required reflection questions from requirement.pdf section 6.4.
 
-Important: replace every `[TO BE WRITTEN BY HUMAN]` placeholder with your own honest reflection before submission.
-
 ## 1. Which AI tools or models did you use?
 
 In this project, I mainly used Codex and ChatGPT. Codex was used as the main coding assistant inside the project folder. It helped me create the Java files, organize the project structure, implement service classes, update documentation, maintain prompts.md and agent-log.md, and make Git commits during the development process.
@@ -68,7 +66,7 @@ Exception handling is another area I still need to practice. I can understand si
 
 AI made the project much easier in terms of speed and organization. Codex helped generate many Java classes and service methods, and it also helped maintain documents and Git commits. Without AI, building the full system, writing all documentation, and maintaining evidence files would have taken much longer.
 
-However, AI also made the project harder in another way because I had to check whether its output was correct. Sometimes AI could produce something that looked reasonable but was incomplete. For example, test cases could look complete even when actual outputs were only placeholders. Git evidence could look strong even when the Architect Agent commits were not clearly enough marked. Commands could look correct but fail in PowerShell.
+However, AI also made the project harder in another way because I had to check whether its output was correct. Sometimes AI could produce something that looked reasonable but was incomplete. For example, test cases could look complete even when actual outputs were only blank fields. Git evidence could look strong even when the Architect Agent commits were not clearly enough marked. Commands could look correct but fail in PowerShell.
 
 So AI made the project easier for implementation, but it did not remove my responsibility. I still had to understand the requirements, run the program, test the features, check the documents, and decide whether the output was safe to submit. I think this project helped me understand that AI is useful, but it still needs human control.
 
