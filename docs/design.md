@@ -157,13 +157,14 @@ Main fields:
 * `winningTeamId`
 * `result`
 * `heroIds`
+* `playerIds`
 * `mvpPlayerId`
 * `notes`
 
 Main responsibility:
 
 * Store match history.
-* Connect teams, selected heroes, MVP player, result, and date.
+* Connect teams, selected heroes, participant players, MVP player, result, and date.
 * Support match lookup by player or team.
 
 ## 4. Interfaces
@@ -298,9 +299,9 @@ Main responsibilities:
 Main responsibilities:
 
 * Equipment statistics.
-* Match history by player or team with last-N filtering.
+* Match history by player participation or team with last-N filtering.
 * Hero pick rate summary for the displayed match history.
-* Player leaderboard.
+* Player leaderboard with user-selected top X output.
 
 Equipment ranking formula:
 
@@ -336,14 +337,14 @@ Match history enhancement:
 heroPickRate = heroAppearancesInDisplayedMatches / displayedMatchCount * 100%
 ```
 
-The match history menu asks for the last N matches to display. If fewer than N matches exist for the selected player or team, all available matches are displayed. The hero pick rate summary uses only the displayed matches so the rate matches the visible report.
+The match history menu asks for the last N matches to display. If fewer than N matches exist for the selected player or team, all available matches are displayed. Player history filters records by participant player IDs stored in `MatchRecord`. The hero pick rate summary uses only the displayed matches so the rate matches the visible report.
 
 Stage 7 implementation note:
 
 * Equipment statistics use the documented equipment score formula and display usage count, average rating, compatible hero count, and final score.
-* Match history can be searched by player or team. Player match history is based on the player's current team because `MatchRecord` stores team IDs rather than full player participation details.
+* Match history can be searched by player or team. Player match history now uses `MatchRecord` participant player IDs.
 * Final compliance update: match history asks for last N, limits the displayed records, and prints a hero pick rate summary for the displayed matches.
-* Leaderboard output shows separate sections for win rate, level, match count, and custom score.
+* Leaderboard output asks for top X and shows separate sections for win rate, level, match count, and custom score.
 * The custom score remains `playerScore = winRate * 0.5 + level * 0.3 + matchCount * 0.2`.
 
 ### RecommendationService
@@ -407,7 +408,7 @@ Planned files:
 | `data/heroes.csv` | Hero ID, name, type, difficulty, attack, defense, health, compatible equipment IDs |
 | `data/equipment.csv` | Equipment ID, name, type, price, usage count, average rating, description |
 | `data/teams.csv` | Team ID, name, region, player IDs |
-| `data/matches.csv` | Match ID, date, team A ID, team B ID, winning team ID, result, hero IDs, MVP player ID, notes |
+| `data/matches.csv` | Match ID, date, team A ID, team B ID, winning team ID, result, hero IDs, participant player IDs, MVP player ID, notes |
 
 Relationship storage rule:
 
@@ -425,6 +426,7 @@ Stage 10 implementation note:
 * CSV files use a header row followed by one record per line.
 * Relationship fields store IDs separated by `|`, such as `h001|h002|h003`.
 * The implemented files are `players.csv`, `admins.csv`, `heroes.csv`, `equipment.csv`, `teams.csv`, and `matches.csv`.
+* `matches.csv` includes participant player IDs so player match history can be filtered by actual participation.
 * Plain text fields are kept simple; commas are replaced with spaces during save so the project can use straightforward `split(",")` loading without external libraries.
 * Missing files are reported during load, and existing in-memory data is kept for the missing category.
 
@@ -489,7 +491,7 @@ Rules for `Main`:
 * Do not store most business logic in `Main`.
 * Use `InputHelper` for input.
 * Use services for actual features.
-* Check admin permission before admin data management.
+* Check admin permission before admin data management, saving data, and loading data.
 * Check player permission before limited profile editing.
 * Show friendly messages for invalid choices.
 
@@ -513,7 +515,7 @@ Association:
 
 * `Player` is associated with `Hero` through owned hero IDs.
 * `Hero` is associated with `Equipment` through compatible equipment IDs.
-* `MatchRecord` is associated with teams, heroes, and MVP player by ID. Note: `MatchRecord` stores selected hero IDs rather than detailed player-to-hero mappings for simplicity.
+* `MatchRecord` is associated with teams, heroes, participant players, and MVP player by ID. Note: `MatchRecord` stores selected hero IDs at match level rather than exact player-to-hero mappings for simplicity.
 * Services are associated with `GameDataManager` because they use its data.
 
 Composition evidence:

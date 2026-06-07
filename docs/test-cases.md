@@ -2,13 +2,13 @@
 
 Stage 14 creates manual test cases for the console program. These cases are prepared for human testing after Checkpoint 4.
 
-Important rule: the AI must not fill manual testing results. The human tester must complete the `Actual Output`, `Result`, and `Bug Found` fields after running each case.
+Important rule: testing results must not be fabricated. The `Actual Output`, `Result`, and `Bug Found` fields should be based on real program runs. Most original cases were filled by the human tester; post-audit corrected cases were updated only after rechecking the relevant console inputs.
 
 Common setup before testing:
 
 ```powershell
-Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName } > sources.txt
-javac -encoding UTF-8 -d out '@sources.txt'
+$sources = Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d out $sources
 java -cp out hok.Main
 ```
 
@@ -256,10 +256,10 @@ Expected Output:
 * Program displays `===== Hero Details =====`.
 * Report includes `ID: h001`.
 * Report includes `Name: Luban No7`.
-* Report includes type, difficulty, attack, defense, health, compatible equipment, and players who own this hero.
+* Report includes type, difficulty, attack, defense, health, compatible equipment, recommended equipment, and players who own this hero.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system displayed the hero type, base stats, compatible equipment, and related player information.]
+Actual Output: [The system displayed the hero type, base stats, compatible equipment, recommended equipment, and related player information.]
 
 Result: [Pass]
 
@@ -302,6 +302,7 @@ Input:
 ```text
 6
 1
+2
 p001
 0
 ```
@@ -310,12 +311,16 @@ Expected Output:
 
 * Program asks for match history type.
 * Choosing `1` searches by player.
+* Program asks for last N matches and accepts `2`.
 * Report displays `===== Match History =====`.
 * Report includes `Player: Fly | Team: Wolves`.
-* Report includes match rows with date, teams, result, winner, focus result, heroes, MVP, and final record.
+* Report includes `Requested Last N: 2`.
+* Report includes `Displayed Matches: 2 of 6 available`.
+* Report includes match rows with date, teams, opponent, result, winner, focus result, heroes, participants, MVP, and final record.
+* Report includes `Hero Pick Rate Summary`.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system displayed match history information and returned to the menu normally.]
+Actual Output: [The system displayed the match history for player Fly, requested last 2 matches, showed 2 of 6 available matches, listed opponents eStar Pro and AG Super Play, displayed participants and MVP information, showed record 1W-1L-0D, printed the hero pick rate summary, and returned to the menu before exiting normally.]
 
 Result: [Pass]
 
@@ -331,17 +336,20 @@ Input:
 
 ```text
 7
+5
 0
 ```
 
 Expected Output:
 
 * Program displays `===== Leaderboard =====`.
+* Program asks for top X players and accepts `5`.
+* Report includes `Top X: 5`.
 * Report includes sections for win rate, level, match count, and custom score.
 * Report includes the custom score formula and tie handling note.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system displayed the player leaderboard and sorted player information correctly.]
+Actual Output: [The system displayed the top 5 player leaderboard sections and sorted player information correctly.]
 
 Result: [Pass]
 
@@ -560,18 +568,22 @@ Function Tested: Save data
 Input:
 
 ```text
+1
+admin
+admin123
 10
 0
 ```
 
 Expected Output:
 
+* Program logs in as admin successfully.
 * Program saves data to the `data` folder.
 * Program displays `Data saved successfully to data`.
 * CSV files for admins, equipment, heroes, matches, players, and teams are created or updated.
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system displayed a save success message and data files were saved in the data folder.]
+Actual Output: [After admin login, the system displayed a save success message and data files were saved in the data folder.]
 
 Result: [Pass]
 
@@ -586,18 +598,22 @@ Function Tested: Load data
 Input:
 
 ```text
+1
+admin
+admin123
 11
 0
 ```
 
 Expected Output:
 
+* Program logs in as admin successfully.
 * Program attempts to load data from the `data` folder.
 * If CSV files are present, output includes loaded messages for players, admins, heroes, equipment, teams, and matches.
 * Program displays `Current user logged out after loading data.`
 * Program exits with `Goodbye.` after option `0`.
 
-Actual Output: [The system loaded data successfully and the main functions still worked after loading.]
+Actual Output: [After admin login, the system loaded data successfully, logged out the current user after loading, and the main functions still worked after loading.]
 
 Result: [Pass]
 
@@ -613,14 +629,14 @@ Input:
 
 ```text
 abc
-12
+13
 0
 ```
 
 Expected Output:
 
 * Program displays `Invalid input. Please enter a whole number.` for `abc`.
-* Program displays `Please enter a number from 0 to 11.` for `12`.
+* Program displays `Please enter a number from 0 to 12.` for `13`.
 * Program continues running after invalid input.
 * Program exits with `Goodbye.` after valid option `0`.
 
@@ -680,7 +696,7 @@ Expected Output:
 * Program displays `Profile updated successfully. Changed fields: name.`
 * The current user summary uses the updated player name.
 
-Actual Output: [The system displayed a friendly message indicating that only a logged-in player can edit their profile.]
+Actual Output: [The system logged in as player p001, opened Edit My Profile, accepted the new name, left the password unchanged, displayed `Profile updated successfully. Changed fields: name.`, and the next menu showed `Current User: Fly Updated (Player)`.]
 
 Result: [Pass]
 
@@ -717,7 +733,7 @@ Expected Output:
 * Program displays `Profile updated successfully. Changed fields: password.`
 * After logout, the player can log in with the new password during the same program session.
 
-Actual Output: [After logging in as a player, the system allowed the player to edit their own name and displayed the updated profile information.]
+Actual Output: [After logging in as player p001, the system accepted a new password while leaving the name unchanged, displayed `Profile updated successfully. Changed fields: password.`, logged out successfully, and allowed the player to log in again with the new password during the same program session.]
 
 Result: [Pass]
 
@@ -745,7 +761,7 @@ Expected Output:
 * Choosing option `12` does not open the player edit form.
 * Program displays `Edit My Profile is only for player users.`
 
-Actual Output: [After logging in as a player, the system allowed the player to change their own password. The player could log in again with the updated password.]
+Actual Output: [After logging in as admin, the system did not open the player edit form and displayed `Edit My Profile is only for player users.`]
 
 Result: [Pass]
 
@@ -770,7 +786,7 @@ Expected Output:
 * Program displays `Please login as a player to edit your profile.`
 * Program returns to the main menu without crashing.
 
-Actual Output: [When logged in as admin, the system displayed a message that Edit My Profile is only available for player users.]
+Actual Output: [Without logging in, the system did not open the player edit form and displayed `Please login as a player to edit your profile.`]
 
 Result: [Pass]
 

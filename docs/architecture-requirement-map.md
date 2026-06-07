@@ -12,7 +12,7 @@ This document maps the coursework requirements to the final project architecture
 | `Hero` | `src/hok/model/Hero.java` | Playable hero model with type, stats, and compatible equipment IDs. |
 | `Equipment` | `src/hok/model/Equipment.java` | Equipment model with type, price, usage, rating, and description. |
 | `Team` | `src/hok/model/Team.java` | Team model that stores player IDs. |
-| `MatchRecord` | `src/hok/model/MatchRecord.java` | Match model that connects teams, heroes, result, date, MVP, and notes. |
+| `MatchRecord` | `src/hok/model/MatchRecord.java` | Match model that connects teams, heroes, participant players, result, date, MVP, and notes. |
 
 ## Java Concepts
 
@@ -27,7 +27,7 @@ This document maps the coursework requirements to the final project architecture
 | Exception handling | `InputHelper` handles invalid numeric input; `FileStorageService` handles I/O and invalid CSV rows. |
 | File I/O | `FileStorageService` saves and loads CSV files in `data/`. |
 | Enums | `Role`, `HeroType`, `EquipmentType`, and `MatchResult`. |
-| Association | Player-to-hero and hero-to-equipment relationships are stored by IDs. |
+| Association | Player-to-hero, hero-to-equipment, and match-to-participant relationships are stored by IDs. |
 | Aggregation | `Team` stores player IDs; `GameDataManager` owns the in-memory collections. |
 
 ## Core Functions And Services
@@ -37,13 +37,13 @@ This document maps the coursework requirements to the final project architecture
 | Login and logout | `AuthenticationService`, `Main` |
 | Player lookup | `SearchService` |
 | Team overview | `SearchService` |
-| Hero details | `SearchService` |
+| Hero details | `SearchService`, including recommended equipment output |
 | Equipment statistics | `RankingService` |
-| Match history | `RankingService` |
-| Leaderboard | `RankingService` |
+| Match history | `RankingService`, filtered by player participation or team |
+| Leaderboard | `RankingService`, with user-selected top X |
 | Recommendation feature | `RecommendationService` |
 | Admin data management | `AdminService`, `AdminMenuHandler` |
-| Save and load data | `FileStorageService` |
+| Save and load data | `Main` admin checks, then `FileStorageService` |
 | Player self-edit | `PlayerProfileService` |
 
 ## Main Class Boundary
@@ -52,7 +52,7 @@ This document maps the coursework requirements to the final project architecture
 
 ## Persistence Boundary
 
-`FileStorageService` is the only storage class. It handles CSV file creation, save, load, missing-file messages, skipped invalid rows, and ID-list relationship fields.
+`FileStorageService` is the only storage class. It handles CSV file creation, save, load, missing-file messages, skipped invalid rows, and ID-list relationship fields, including participant player IDs in `matches.csv`.
 
 ## Extra Feature Boundary
 
@@ -66,3 +66,7 @@ This document maps the coursework requirements to the final project architecture
 | Player self-edit restricted | Admin and unauthenticated users receive access messages; players cannot edit ID, role, team, level, matches, wins, or owned heroes. |
 | Last-N match history supported | `Main` asks for last N and passes it to `RankingService`. |
 | Hero pick rate supported | `RankingService` prints hero appearances and pick rate for displayed matches. |
+| Player match history uses participants | `MatchRecord` stores participant player IDs and `RankingService` filters player history with them. |
+| Top X leaderboard supported | `Main` asks for top X and passes it to `RankingService`. |
+| Hero details include recommendations | `SearchService` prints a recommended equipment section for hero detail reports. |
+| Save/load restricted to admin | `Main` denies save/load unless the current user is an admin. |

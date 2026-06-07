@@ -18,15 +18,15 @@ This document verifies that the final project keeps model, service, storage, and
 | --- | --- |
 | `AuthenticationService` | Login, logout, current user, role checks. |
 | `PlayerProfileService` | Limited player self-edit for name and password. |
-| `SearchService` | Player lookup, team overview, hero details. |
-| `RankingService` | Equipment statistics, match history, hero pick rate, leaderboard. |
+| `SearchService` | Player lookup, team overview, hero details, and hero-detail equipment recommendations. |
+| `RankingService` | Equipment statistics, participant-based match history, last-N filtering, hero pick rate, and top-X leaderboard. |
 | `RecommendationService` | Equipment recommendations for heroes and players. |
 | `AdminService` | Add, edit, delete, and list operations for core data. |
 | `GameDataManager` | Central in-memory collections and lookup indexes. |
 
 ## Storage Separation
 
-`FileStorageService` handles file I/O. It saves and loads players, admins, heroes, equipment, teams, and match records through CSV files in `data/`. This keeps persistence logic out of model classes and `Main.java`.
+`FileStorageService` handles file I/O. It saves and loads players, admins, heroes, equipment, teams, and match records through CSV files in `data/`. Match records include participant player IDs. This keeps persistence logic out of model classes and `Main.java`.
 
 ## Main Menu Boundary
 
@@ -43,6 +43,10 @@ This document verifies that the final project keeps model, service, storage, and
 | Player self-edit | `Main` reads inputs and delegates update rules to `PlayerProfileService`. |
 | Match history last N | `Main` reads the requested number; `RankingService` filters and formats displayed matches. |
 | Hero pick rate | `RankingService` computes hero appearances and pick rates for displayed matches. |
+| Player match participation | `MatchRecord` stores participant player IDs; `RankingService` filters player history with those IDs. |
+| Top X leaderboard | `Main` reads top X; `RankingService` sorts and limits each leaderboard section. |
+| Admin-only save/load | `Main` checks admin access before delegating persistence to `FileStorageService`. |
+| Hero recommendation in details | `SearchService` appends a recommended equipment section to hero detail reports. |
 
 ## UML Consistency
 

@@ -16,7 +16,7 @@ Problem:
 Players, teams, heroes, equipment, and match records are related. Saving full object text inside other objects would make CSV loading confusing and hard to explain.
 
 Design response:
-Relationships are stored by IDs. Examples include player-owned hero IDs, hero-compatible equipment IDs, team player IDs, and match team/hero/MVP IDs. This is simpler to save, load, display, and explain.
+Relationships are stored by IDs. Examples include player-owned hero IDs, hero-compatible equipment IDs, team player IDs, match team/hero/MVP IDs, and match participant player IDs. This is simpler to save, load, display, and explain.
 
 ## Risk: CSV Loading Inconsistency
 
@@ -61,3 +61,5 @@ The project uses plain Java classes, simple collections, CSV file I/O, direct me
 ## Final Compliance Fix Risk Control
 
 Player self-edit was implemented in `PlayerProfileService` instead of placing all logic in `Main.java`. Match history last-N filtering and hero pick rate were implemented inside `RankingService`, preserving service separation.
+
+The final requirement fixes also keep save/load permission checks in `Main`, storage details in `FileStorageService`, top-X leaderboard logic in `RankingService`, participant-based player match filtering in `RankingService`, and hero-detail recommendation output in `SearchService`.

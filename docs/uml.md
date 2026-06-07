@@ -138,10 +138,12 @@ class MatchRecord implements Reportable
 - winningTeamId: String
 - result: MatchResult
 - heroIds: List<String>
+- playerIds: List<String>
 - mvpPlayerId: String
 - notes: String
 + involvesTeam(teamId: String): boolean
 + involvesHero(heroId: String): boolean
++ involvesPlayer(playerId: String): boolean
 + getReport(): String
 ```
 
@@ -205,9 +207,10 @@ class RankingService
 --------------------------------
 - dataManager: GameDataManager
 + getEquipmentStatisticsReport(): String
-+ getMatchHistoryForPlayer(playerIdOrName: String): String
-+ getMatchHistoryForTeam(teamIdOrName: String): String
++ getMatchHistoryForPlayer(playerIdOrName: String, lastN: int): String
++ getMatchHistoryForTeam(teamIdOrName: String, lastN: int): String
 + getLeaderboardReport(): String
++ getLeaderboardReport(topX: int): String
 ```
 
 ```text
@@ -267,6 +270,9 @@ class Main
 - run(): void
 - showMainMenu(): void
 - handleAdminMenu(): void
+- handleLeaderboard(): void
+- handleSaveData(): void
+- handleLoadData(): void
 ```
 
 ## 4. Enum Details
@@ -326,12 +332,13 @@ Associations:
 * `Hero --> Equipment`
 * `MatchRecord --> Team`
 * `MatchRecord --> Hero`
+* `MatchRecord --> Player`
 * `RecommendationService --> Hero / Equipment / Player`
 
 File persistence:
 
 * `FileStorageService --> data files`
-* Data files store IDs for relationships instead of full object text.
+* Data files store IDs for relationships instead of full object text, including participant player IDs in `matches.csv`.
 
 Menu dependency:
 
